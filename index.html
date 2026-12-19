@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <meta name="theme-color" content="#fff0e1" />
+    <title>Manzoor weds Abida · Nikah &amp; Reception</title>
+    <meta name="description" content="Join Sheik Manzoor Hussain (Janu) and Sheik Abida for their Nikah and Reception in Machilipatnam, Krishna District on January 3–4, 2027." />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Manzoor weds Abida · Nikah &amp; Reception" />
+    <meta property="og:description" content="You are invited to the Nikah and Reception of Sheik Manzoor Hussain (Janu) and Sheik Abida, 3–4 January 2027 in Machilipatnam." />
+    <meta property="og:image" content="/assets/images/Nikah-Couple-Portrait.webp" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image" content="/assets/images/Nikah-Couple-Portrait.webp" />
+    <link rel="icon" type="image/png" href="/assets/images/Nikah-Star.png" />
+
+    <!-- Bundled invitation stylesheets & custom webfonts (exact original cascade) -->
+    <link rel="stylesheet" href="/assets/css/fonts.css" />
+    <link rel="stylesheet" href="/assets/css/invitation.css" />
+    <link rel="stylesheet" href="/assets/css/layout.css" />
+    <link rel="stylesheet" href="/assets/css/temple-gate.css" />
+    <link rel="stylesheet" href="/assets/css/scroll-motion.css" id="readable-scroll-motion" />
+
+    <!-- Critical entrance artwork preloaded first -->
+    <link rel="preload" as="image" href="/assets/images/Nikah-Door-Wall.webp" fetchpriority="high" />
+    <link rel="preload" as="image" href="/assets/images/Nikah-Door-Left.webp" />
+    <link rel="preload" as="image" href="/assets/images/Nikah-Door-Right.webp" />
+    <link rel="preload" as="image" href="/assets/images/Nikah-Door-Rosette.webp" />
+
+    <!-- Load motion/state & config synchronously before first paint just like the original page -->
+    <script src="/assets/js/opening-state.js"></script>
+    <script>
+      try { history.scrollRestoration = 'manual'; } catch (e) {}
+      document.documentElement.classList.add('temple-gate-locked');
+    </script>
+    <script src="/invitation-config.js"></script>
+    <noscript>
+      <style>.temple-gate, .tap-cue, .motion-controls, .scroll-cue { display: none !important; } .scratch-foil { display: none !important; }</style>
+    </noscript>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

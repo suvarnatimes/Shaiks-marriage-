@@ -1,0 +1,117 @@
+/* Only targeted adjustments for the longer Machilipatnam family & venue details
+ * below the cover, and keeping all four hanging lanterns visible on the cover.
+ * No Tailwind preflight overrides or alternate backgrounds are added so the
+ * original stylesheets (fonts.css, invitation.css, layout.css, temple-gate.css,
+ * scroll-motion.css) render identically to the reference invitation. */
+
+/* Keep the cover lanterns framed just slightly wider so "Manzoor" sits in clear open sky between them. */
+.bell-2 {
+  left: 46px;
+}
+.bell-1 {
+  right: 46px;
+}
+
+/* Wait until all invitation scripts (scroll scaling, entrance, audio) are attached before accepting door taps. */
+.temple-gate[data-loading="true"] .gate-trigger {
+  pointer-events: none;
+  cursor: wait;
+}
+
+/* Guarantee the gold arch crown, floral arch, lanterns, and names are visible once the doors open. */
+html.arrived .couple-name,
+html.arrived .bell-frame,
+html.arrived .arch-crown,
+html.arrived .bell-1,
+html.arrived .bell-2,
+html.arrived .bell-3,
+html.arrived .bell-4 {
+  opacity: 1;
+}
+
+/* Never hide the two inner hanging lanterns for longer groom names. */
+html.long-names .bell-1,
+html.long-names .bell-2 {
+  display: block;
+}
+html.long-names .bell-3,
+html.long-names .bell-4 {
+  height: 128px;
+  margin-top: 14px;
+}
+
+/* Allow the family invitation block to breathe comfortably with both parents' lines
+ * and the Bandar Mandal / Krishna Dist. address without clipping or overlapping. */
+.family-details {
+  height: auto !important;
+  min-height: 379px;
+  gap: 8px !important;
+  max-width: 312px !important;
+}
+
+.family-details .groom-name .type-akash-detail,
+.family-details .bride-name .type-akash-detail {
+  line-height: 1.15;
+  white-space: nowrap;
+}
+
+.family-details .type-g-s-o-shri-rajmani-pathak-smt-ambika {
+  font-size: 12.2px !important;
+  line-height: 1.32 !important;
+  max-width: 296px;
+  margin-inline: auto;
+}
+
+.family-details .family-dates {
+  margin-top: 6px !important;
+}
+
+.family-details .family-dates::before {
+  margin-bottom: 8px !important;
+}
+
+/* Keep the two arched ceremony plaques balanced with clean typography for longer titles & addresses. */
+.all-events {
+  justify-content: center !important;
+  gap: 20px 14px !important;
+}
+
+.event-card-data {
+  inset: 14% 8.5% 29% !important;
+  gap: 5px !important;
+}
+
+.event-card .type-ring-ceremony {
+  font-size: 16.5px !important;
+  line-height: 1.12 !important;
+}
+
+.event-card .event-venue .type-pune-maharashtra {
+  font-size: 10.6px !important;
+  line-height: 1.24 !important;
+  text-wrap: balance;
+}
+
+.event-card .event-time .type-pune-maharashtra {
+  font-size: 12.5px !important;
+  font-weight: 600;
+}
+
+/* Subtle footer note inside the fountain countdown bar */
+.credit-bar .credit-note {
+  font: 500 12.5px/1.3 "Minion Pro Medium", Georgia, serif;
+  letter-spacing: 0.08em;
+  color: rgba(110, 55, 4, 0.72);
+  text-align: center;
+  margin: 0;
+}
+
+.meet-story-text .story-names {
+  white-space: nowrap;
+}
+
+.venue-note {
+  font-size: 13px !important;
+  line-height: 1.42 !important;
+  max-width: 318px !important;
+}

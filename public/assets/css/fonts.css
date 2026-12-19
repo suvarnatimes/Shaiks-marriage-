@@ -1,0 +1,17 @@
+/* Fonts bundled with the invitation: Gelgira (names), Omeliana and Carattere (script words), Minion Pro (text),
+   Amiri (the Arabic Bismillah). The pack's unused Devanagari and Inter files were removed. */
+@font-face { font-family: "Carattere"; src: url("../fonts/4e621bc542e17249.woff2"); font-style: normal; font-weight: 400 }
+@font-face { font-family: "Gelgira Regular"; src: url("../fonts/55b01ab7932b31de.woff2"); font-display: swap; font-style: normal; font-weight: 400 }
+@font-face { font-family: "Omeliana Regular"; src: url("../fonts/91d320a69a05bcb8.woff2"); font-display: swap; font-style: normal; font-weight: 400 }
+@font-face { font-family: "Minion Pro Bold"; src: url("../fonts/cc8fa34a35bc6e35.woff2"); font-display: swap; font-style: normal; font-weight: 700 }
+@font-face { font-family: "Minion Pro Medium"; src: url("../fonts/2b6c650dccfd1b12.woff2"); font-display: swap; font-style: normal; font-weight: 500 }
+@font-face { font-family: "Minion Pro Regular"; src: url("../fonts/2ec6afb12265edbc.woff2"); font-display: swap; font-style: normal; font-weight: 400 }
+@font-face { font-family: "Minion Pro Semibold"; src: url("../fonts/98916cf470581510.woff2"); font-display: swap; font-style: normal; font-weight: 600 }
+@font-face { font-family: "Gelgira Regular Placeholder"; src: local("Arial"); ascent-override: 78.97%; descent-override: 26.32%; line-gap-override: 10.53%; size-adjust: 94.97% }
+@font-face { font-family: "Omeliana Regular Placeholder"; src: local("Arial"); ascent-override: 114.38%; descent-override: 110.02%; line-gap-override: 78.09%; size-adjust: 88.54% }
+@font-face { font-family: "Minion Pro Bold Placeholder"; src: local("Arial"); ascent-override: 77.32%; descent-override: 29.04%; line-gap-override: 21.27%; size-adjust: 94.02% }
+@font-face { font-family: "Minion Pro Medium Placeholder"; src: local("Arial"); ascent-override: 79.77%; descent-override: 29.95%; line-gap-override: 21.94%; size-adjust: 91.14% }
+@font-face { font-family: "Minion Pro Regular Placeholder"; src: local("Arial"); ascent-override: 80.31%; descent-override: 30.16%; line-gap-override: 22.09%; size-adjust: 90.52% }
+@font-face { font-family: "Minion Pro Semibold Placeholder"; src: local("Arial"); ascent-override: 78.38%; descent-override: 29.43%; line-gap-override: 21.56%; size-adjust: 92.76% }
+@font-face { font-family: "Amiri"; src: url("../fonts/amiri-arabic-400.woff2") format("woff2"); font-display: swap; font-style: normal; font-weight: 400; unicode-range: U+0600-06FF, U+0750-077F, U+0870-088E, U+08A0-08FF, U+200C-200E, U+2010-2011, U+FB50-FDFF, U+FE70-FEFC; }
+@font-face { font-family: "Amiri"; src: url("../fonts/amiri-arabic-700.woff2") format("woff2"); font-display: swap; font-style: normal; font-weight: 700; unicode-range: U+0600-06FF, U+0750-077F, U+0870-088E, U+08A0-08FF, U+200C-200E, U+2010-2011, U+FB50-FDFF, U+FE70-FEFC; }

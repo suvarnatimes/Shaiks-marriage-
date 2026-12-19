@@ -1,0 +1,333 @@
+/* The carved green-and-gold entrance (file name inherited from the engine).
+   One scene, drawn from layers that never swap: the wall with the doorway cut out, the two leaves on their
+   outer hinges, the brass rosette shared between them, and the light that comes through as they part.
+   All positions are percentages of the 1024×1536 painting, so the scene is exact at every size. */
+html.temple-gate-locked {
+  overflow: hidden;
+  overscroll-behavior: none;
+}
+
+.temple-gate-locked #invitation-content {
+  transform-origin: center top;
+  will-change: transform;
+}
+
+.temple-gate {
+  position: fixed;
+  z-index: 1000;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  background: #150b05;
+  contain: layout paint;
+}
+.temple-gate[hidden] { display: none; }
+/* Once the leaves move, the live cover behind the gate shows through the doorway. */
+.temple-gate:is([data-phase="opening"], [data-phase="passing"]) { background: transparent; }
+
+.gate-stage {
+  --stage-w: min(100vw, 65vh, 430px);
+  position: relative;
+  width: var(--stage-w);
+  aspect-ratio: 2 / 3;
+  perspective: calc(var(--stage-w) * 2.4);
+  perspective-origin: 50% 50.72%;
+  transform-origin: 50% 50.72%;          /* the middle of the doorway: the camera walks towards it */
+  will-change: transform, opacity;
+}
+@supports (height: 100dvh) { .gate-stage { --stage-w: min(100vw, 65dvh, 430px); } }
+
+/* Everything around the painting stays covered while the doorway is open. */
+.gate-stage::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  box-shadow: 0 0 0 200vmax #150b05;
+  pointer-events: none;
+}
+/* On screens wider than the painting its edges melt into the dark. */
+.gate-stage::after {
+  content: "";
+  position: absolute;
+  top: -28.125%;
+  height: 156.25%;
+  left: -1px;
+  right: -1px;
+  background: linear-gradient(90deg, #150b05, #150b0500 7%, #150b0500 93%, #150b05);
+  pointer-events: none;
+  display: none;
+}
+@media (min-width: 440px) and (min-aspect-ratio: 2/3) { .gate-stage::after { display: block; } }
+
+.gate-stage img {
+  display: block;
+  user-select: none;
+  -webkit-user-drag: none;
+  pointer-events: none;
+}
+
+/* The wall: the painting with 28.125% more wall above and floor below, so a tall screen is filled. */
+.gate-wall {
+  position: absolute;
+  left: 0;
+  top: -28.125%;
+  width: 100%;
+  height: 156.25%;
+}
+
+/* Light inside the doorway: blinding at the first crack, fading as the eye adjusts to the courtyard. */
+.gate-glow {
+  position: absolute;
+  left: 18.1640625%;
+  top: 20.703125%;
+  width: 63.8671875%;
+  height: 60.0260417%;
+  background: radial-gradient(ellipse 82% 62% at 50% 56%, #fffdf6 0, #fff1cf 46%, #ffd98c 100%);
+  pointer-events: none;
+}
+
+/* The two leaves, hinged on the jambs. */
+.gate-leaf {
+  position: absolute;
+  top: 20.703125%;
+  width: 31.933594%;
+  height: 60.0260417%;
+  backface-visibility: hidden;
+  will-change: transform;
+}
+.gate-leaf > img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.gate-leaf-left { left: 18.164063%; transform-origin: 0% 50%; }
+.gate-leaf-right { left: 50%; transform-origin: 100% 50%; }
+
+/* Each leaf carries its half of the rosette. Both halves turn together, so closed they read as one piece. */
+.leaf-rosette {
+  position: absolute;
+  top: 40.564%;
+  width: 62.385%;
+  height: 22.126%;
+  pointer-events: none;
+}
+.gate-leaf-left .leaf-rosette { left: 68.807%; clip-path: inset(-40% 50% -40% -40%); }
+.gate-leaf-right .leaf-rosette { left: -31.193%; clip-path: inset(-40% -40% -40% 50%); }
+.leaf-rosette img {
+  width: 100%;
+  height: 100%;
+  transform-origin: 50% 50%;
+  filter: drop-shadow(0 2px 3px #030a05b3);
+}
+
+/* A slow glint that crosses the gold lattice. */
+.leaf-sheen {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  mix-blend-mode: screen;
+  pointer-events: none;
+}
+.leaf-sheen i {
+  position: absolute;
+  top: -10%;
+  bottom: -10%;
+  left: 0;
+  width: 60%;
+  background: linear-gradient(102deg, #ffe6a800 18%, #ffe6a82e 42%, #fff3cf52 50%, #ffe6a82e 58%, #ffe6a800 82%);
+  transform: translateX(-140%);
+}
+.motion-enabled .temple-gate:not([data-phase]) .leaf-sheen i { animation: gate-sheen 7.5s cubic-bezier(.45,0,.3,1) 1.2s infinite; }
+.motion-enabled .temple-gate:not([data-phase]) .gate-leaf-right .leaf-sheen i { animation-delay: 1.55s; }
+@keyframes gate-sheen {
+  0% { transform: translateX(-140%); }
+  34%, 100% { transform: translateX(320%); }
+}
+
+/* As a leaf turns away from the lamps its face falls into shade; the free edge catches the light from inside. */
+.leaf-shade, .leaf-rim {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  pointer-events: none;
+}
+.gate-leaf-left .leaf-shade { background: linear-gradient(90deg, #040b06f0, #08130bd9 55%, #101d10a6); }
+.gate-leaf-right .leaf-shade { background: linear-gradient(270deg, #040b06f0, #08130bd9 55%, #101d10a6); }
+.gate-leaf-left .leaf-rim { background: linear-gradient(270deg, #fff1c4f2, #ffdf9b4d 3.5%, #ffdf9b00 13%); }
+.gate-leaf-right .leaf-rim { background: linear-gradient(90deg, #fff1c4f2, #ffdf9b4d 3.5%, #ffdf9b00 13%); }
+
+/* The wall lanterns breathe. */
+.gate-lamp {
+  position: absolute;
+  top: 29.4%;
+  width: 26%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(circle, #ffd27a5c 0, #ffb84d24 38%, #ffb84d00 68%);
+  mix-blend-mode: screen;
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+.gate-lamp-left { left: 5.4%; }
+.gate-lamp-right { left: 94.6%; }
+.motion-enabled .gate-lamp { animation: gate-lamp 3.7s ease-in-out infinite; }
+.motion-enabled .gate-lamp-right { animation-duration: 4.6s; animation-delay: -1.9s; }
+@keyframes gate-lamp {
+  0%, 100% { opacity: .55; }
+  28% { opacity: 1; }
+  46% { opacity: .7; }
+  63% { opacity: .95; }
+  81% { opacity: .5; }
+}
+
+/* Light that falls out of the doorway across the marble, and the bloom around the opening. */
+.gate-spill {
+  position: absolute;
+  top: 80.2%;
+  left: -22%;
+  width: 144%;
+  height: 48%;
+  background: linear-gradient(180deg, #ffeab8b3, #ffdc9a42 40%, #ffdc9a00 84%);
+  clip-path: polygon(28.6% 0, 71.4% 0, 96% 100%, 4% 100%);
+  filter: blur(calc(var(--stage-w) * .042));
+  mix-blend-mode: screen;
+  opacity: 0;
+  transform-origin: 50% 0;
+  pointer-events: none;
+}
+.gate-bloom {
+  position: absolute;
+  left: -14%;
+  top: 2%;
+  width: 128%;
+  height: 98%;
+  background: radial-gradient(ellipse 46% 48% at 50% 50%, #fff6df9e 0, #ffe4a84d 42%, #ffe4a800 74%);
+  mix-blend-mode: screen;
+  opacity: 0;
+  transform-origin: 50% 50%;
+  pointer-events: none;
+}
+/* The ring of light released when the rosette completes its turn. */
+.gate-pulse {
+  position: absolute;
+  left: 50%;
+  top: 51.693%;
+  width: 21%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  border: 1.5px solid #ffe6a8;
+  box-shadow: 0 0 16px 3px #ffd98866, inset 0 0 12px #ffd98859;
+  transform: translate(-50%, -50%) scale(.5);
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* The words above the arch and the button on the marble. */
+.gate-invite {
+  position: absolute;
+  top: calc((100vh - var(--gate-w) * 1.5) / 4);
+  left: 0;
+  right: 0;
+  margin: 0;
+  display: none;
+  justify-content: center;
+  transform: translateY(-50%);
+  pointer-events: none;
+  transition: opacity .5s ease;
+}
+.temple-gate { --gate-w: min(100vw, 65vh, 430px); }
+@supports (height: 100dvh) {
+  .temple-gate { --gate-w: min(100vw, 65dvh, 430px); }
+  .gate-invite { top: calc((100dvh - var(--gate-w) * 1.5) / 4); }
+}
+@media (max-aspect-ratio: 100/185), (min-width: 431px) and (min-height: 800px) { .gate-invite { display: flex; } }
+.gate-invite-line {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  color: #f2d9a2;
+  font: 500 13px/1.2 "Minion Pro Medium", Georgia, serif;
+  letter-spacing: .32em;
+  text-indent: .32em;
+  text-transform: uppercase;
+  text-shadow: 0 1px 6px #0c0502;
+}
+.gate-invite-line::before, .gate-invite-line::after {
+  content: "";
+  width: 30px;
+  height: 1px;
+  background: linear-gradient(90deg, #f2d9a200, #f2d9a2);
+}
+.gate-invite-line::after { transform: scaleX(-1); }
+
+.gate-trigger {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding: 0 12px max(20px, env(safe-area-inset-bottom) + 12px, (100vh - var(--gate-w) * 1.5) / 4 - 25px);
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+@supports (height: 100dvh) {
+  .gate-trigger { padding-bottom: max(20px, env(safe-area-inset-bottom) + 12px, (100dvh - var(--gate-w) * 1.5) / 4 - 25px); }
+}
+.gate-pill {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 50px;
+  padding: 0 28px;
+  border: 1px solid #ecca8a;
+  border-radius: 99px;
+  background: linear-gradient(180deg, #4a2a12f2, #2a1509f2);
+  color: #ffefcd;
+  box-shadow: 0 6px 22px #0d050399, inset 0 1px 0 #ffe9b83d;
+  font: 500 16px/1 "Minion Pro Medium", Georgia, serif;
+  letter-spacing: .09em;
+  white-space: nowrap;
+  transition: transform .3s ease, opacity .35s ease, border-color .3s ease;
+}
+.gate-pill::before, .gate-pill::after {
+  content: "";
+  width: 5px;
+  height: 5px;
+  background: #ecca8a;
+  transform: rotate(45deg);
+}
+.gate-trigger:hover .gate-pill { transform: translateY(-2px); border-color: #ffe3a6; }
+.gate-trigger:active .gate-pill { transform: scale(.97); }
+.motion-enabled .temple-gate:not([data-phase]) .gate-pill { animation: gate-pill-breathe 2.8s ease-in-out infinite; }
+@keyframes gate-pill-breathe {
+  50% { box-shadow: 0 6px 22px #0d050399, 0 0 0 6px #ecca8a1f, 0 0 26px #ffd98866, inset 0 1px 0 #ffe9b83d; }
+}
+
+.gate-trigger:focus-visible { outline: none !important; }
+.gate-trigger:focus-visible .gate-pill { outline: 3px solid #ffdc8a; outline-offset: 4px; }
+
+.temple-gate[data-phase] .gate-trigger { cursor: default; }
+.temple-gate[data-phase] .gate-pill { opacity: 0; transform: translateY(8px); animation: none; }
+.temple-gate[data-phase] .gate-invite { opacity: 0; }
+.temple-gate[data-phase] .gate-trigger:focus { outline: none !important; }
+.invitation:focus { outline: none !important; }
+
+/* Behind closed doors the cover waits: its names and floral arch arrive once the guest steps through. */
+.temple-gate-locked:not(.opening-replay) :is(.couple-name, .bell-frame, .bell-1, .bell-2, .bell-3, .bell-4) { opacity: 0; }
+.temple-gate-locked .motion-controls,
+.temple-gate-locked .falling-garden,
+.temple-gate-locked .scroll-cue {
+  visibility: hidden;
+}
+.page-hidden :is(.leaf-sheen i, .gate-lamp, .gate-pill) { animation-play-state: paused !important; }
+
+/* Guests who prefer less motion get the invitation straight away: no turning rosette, no swing. */
+@media (prefers-reduced-motion: reduce) {
+  .gate-pill, .leaf-sheen i, .gate-lamp { animation: none !important; }
+}

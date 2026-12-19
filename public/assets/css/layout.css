@@ -1,0 +1,1065 @@
+
+html, body { background:#eee6db; }
+body { min-height:100vh; background:#eee6db radial-gradient(ellipse at 50% 0, #f6ecdd, #eee6db 60%, #e4d8c7); }
+/* The portrait invitation: a 430px design that scales to narrower phones and sits centred on wider screens. */
+.invitation {
+  position:relative; isolation:isolate; display:block;
+  width:100%; max-width:430px; margin-inline:auto; overflow:clip; background:#fff0e1;
+  box-shadow:0 0 32px #75533314;
+}
+.design-scaler { position:relative; width:100%; overflow:clip; }
+.design-page { position:absolute; top:0; left:50%; width:430px; margin-left:-215px; transform-origin:50% 0; }
+html:not(.has-js) .design-scaler { overflow:visible; }
+html:not(.has-js) .design-page { position:static; width:100%; margin:0; }
+html:not(.has-js) .main-group { min-width:0; width:100%; }
+/* Picture boxes (the designer's absolute fills) */
+.fill { position:absolute; inset:0; border-radius:inherit; }
+.cover-image, .contain-image { display:block; width:100%; height:100%; border-radius:inherit; object-position:center; }
+.cover-image { object-fit:cover; }
+.contain-image { object-fit:contain; }
+/* The venue, RSVP and countdown flow in real pixels below the scaled artwork. */
+.flow-section { width:100%; }
+.flow-section .map, .flow-section .rsvp { padding-inline:clamp(16px, 5.6vw, 24px); }
+button, select, input { font: inherit; }
+button { -webkit-tap-highlight-color: transparent; }
+:focus-visible { outline: 2px solid #82471f !important; outline-offset: 3px; }
+[data-lenis-prevent] { overscroll-behavior: contain; }
+.ring-bell { display: block; background: transparent; border: 0; padding: 0; width: 100%; height: 100%; transform-origin: 50% 0; cursor: pointer; touch-action: manipulation; }
+
+.bird-flock { display: block; width:100%; height:100%; pointer-events:none; }
+.story-copy { font: 400 15px/1.2 "Minion Pro Regular",serif; color:#5f250f; text-align: center; }
+.story-copy span { display:inline-block;  }
+.gallery-stage { --radius:200px; --photo:80px; position:relative; width:100%; height:340px; overflow:hidden; background:#ffefe2; }
+.gallery-mask { position:absolute; inset:0 0 auto; height:calc(var(--radius) + var(--photo)); overflow:hidden; mask-image:linear-gradient(black 85%,transparent); }
+.gallery-wheel { position:absolute; top:var(--photo); left:50%; width:calc(2 * var(--radius)); height:calc(2 * var(--radius)); margin-left:calc(-1 * var(--radius)); will-change:transform; }
+.gallery-wheel figure { position:absolute; width:var(--photo); height:var(--photo); top:50%; left:50%; margin-top:calc(-0.5 * var(--photo)); margin-left:calc(-0.5 * var(--photo)); transform:rotate(var(--angle)) translateY(calc(-1 * var(--radius))); }
+.gallery-wheel img { display:block; width:100%; height:100%; object-fit:cover; border-radius:12px; box-shadow:0 4px 20px #0003; }
+.venue-widget { display:grid; gap:12px; }
+.map-panel { position:relative; height:clamp(220px, 72vw, 300px); border-radius:16px; overflow:hidden; background:#f1ead9; }
+.map-panel iframe { display:block; width:100%; height:100%; border:0; }
+.map-panel.map-unavailable iframe { opacity:.3; }
+.map-fallback { position:absolute; inset:auto 12px 12px; margin:0; padding:10px 12px; border-radius:10px; background:#fff4e5f2; color:#653418; font:14px/1.35 system-ui,sans-serif; text-align:center; box-shadow:0 2px 10px #592f2426; }
+.map-fallback[hidden] { display:none; }
+.address-panel { padding:16px; border-radius:16px; background:#f2d7b1; color:#653418; }
+.venue-title { font:600 21px/1.25 "Minion Pro Semibold", Georgia, serif; }
+.venue-address { margin-top:5px; font:16px/1.35 "Minion Pro Medium", Georgia, serif; }
+.map-actions { display:flex; flex-wrap:wrap; gap:8px; margin-top:12px; }
+.map-google,.copy-address {
+  display:inline-flex;
+  align-items:center;
+  min-height:44px;
+  padding:6px 12px;
+  border:1px solid #9d6037;
+  border-radius:8px;
+  background:#fff4e5;
+  color:#653418;
+  font:600 14px/1.2 system-ui,sans-serif;
+  text-decoration:none;
+  cursor:pointer;
+}
+.map-google { background:#7e4528; color:#fff; }
+.timer-heading,.timer-date { color:#653418; text-align:center; }
+.timer-date { z-index:3; font:16px/1.2 "Minion Pro Medium", Georgia, serif; }
+.countdown-timer {
+  display:grid;
+  grid-template-columns:repeat(4,minmax(54px,auto));
+  gap:clamp(5px, 2vw, 8px);
+  text-align:center;
+  font-family:system-ui,sans-serif;
+}
+.countdown-timer[hidden] { display:none; }
+.timer-message { z-index:3; margin:0; max-width:300px; font:16px/1.4 "Minion Pro Medium", Georgia, serif; color:#653418; text-align:center; }
+.timer-message[hidden] { display:none; }
+.countdown-timer > div {
+  display:grid;
+  gap:4px;
+  padding:8px 5px;
+  border:1px solid #d9ad7b;
+  border-radius:8px;
+  background:#fff5e7;
+  color:#723d23;
+}
+.timer-value { font-size:25px; font-weight:700; line-height:1; font-variant-numeric:tabular-nums; }
+.timer-unit { font-size:11px; }
+#event-options { position:absolute; top:calc(100% + 6px); left:0; right:0; z-index:1000; min-width:200px; background:#fff; box-shadow:0 8px 24px #0002; border:1px solid #e0e0e0; border-radius:12px; overflow-y:auto; max-height:220px; }
+#event-options[hidden] { display:none; }
+#event-options label { display:flex; align-items:center; gap:9px; min-height:44px; padding:10px 12px; cursor:pointer; color:#6e3704; font:15px "Minion Pro Regular",serif; }
+#event-options input { width:18px; height:18px; flex:none; }
+/* RSVP form */
+.rsvp-form form { width:100%; box-sizing:border-box; padding:20px; border-radius:20px; background:#fff; display:flex; flex-direction:column; gap:12px; font-family:"Minion Pro Regular", Georgia, serif; box-shadow:0 6px 24px #6b3a1a14; }
+.rsvp-title { font:600 17px/1.25 "Minion Pro Semibold", Georgia, serif; text-align:center; color:#6e3704; }
+.rsvp-input { width:100%; box-sizing:border-box; min-height:46px; margin:0; padding:12px 14px; border-radius:12px; border:1px solid #dcd2c5; background:#fff; color:#6e3704; font:400 16px/1.2 "Minion Pro Regular", Georgia, serif; appearance:none; -webkit-appearance:none; }
+.rsvp-input::placeholder { color:rgba(0,0,0,.45); }
+.rsvp-input:focus-visible { border-color:#a56334; box-shadow:0 0 0 3px #a5633433; outline:none !important; }
+.rsvp-input[aria-invalid="true"] { border-color:#b8432a; }
+.rsvp-row { display:flex; gap:10px; }
+.rsvp-events, .rsvp-people { position:relative; flex:1; min-width:0; }
+.rsvp-select { display:flex; align-items:center; justify-content:space-between; text-align:left; cursor:pointer; color:rgba(0,0,0,.45); }
+.rsvp-select.filled, select.rsvp-input.filled { color:#6e3704; }
+.rsvp-select span { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.rsvp-select svg { flex-shrink:0; margin-left:6px; transition:transform .15s ease; }
+.rsvp-select.open svg { transform:rotate(180deg); }
+select.rsvp-input { color:rgba(0,0,0,.45); cursor:pointer; padding-right:30px; background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none'%3E%3Cpath d='M6 9l6 6 6-6' stroke='%236e3704' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat right 12px center; }
+.rsvp-send { display:flex; align-items:center; justify-content:center; gap:8px; width:100%; min-height:48px; margin:0; padding:12px 16px; border:0; border-radius:14px; color:#fff; font:400 17px/1.2 "Minion Pro Regular", Georgia, serif; text-decoration:none; cursor:pointer; }
+.rsvp-send.whatsapp { background:#18ba54; }
+.rsvp-send.copy { background:#7e4528; }
+.rsvp-send[aria-disabled="true"] { opacity:.72; cursor:not-allowed; }
+.rsvp-send[hidden] { display:none; }
+.rsvp-status { margin:0; font:14px/1.35 system-ui,sans-serif; color:#8a3b1c; text-align:center; }
+.rsvp-status:empty { display:none; }
+.rsvp-note { margin:0; font:13px/1.4 system-ui,sans-serif; color:#7a5c48; text-align:center; }
+.share-row { display:flex; justify-content:center; margin-top:14px; }
+.share-row[hidden] { display:none; }
+.share-invitation { min-height:44px; padding:8px 18px; border:1px solid #9d6037; border-radius:99px; background:#fff4e5; color:#653418; font:600 14px/1.2 system-ui,sans-serif; cursor:pointer; }
+@media (max-width: 359px) { .rsvp-row { flex-direction:column; } }
+#event-options label:hover,#event-options label:focus-within { background:#f9efe3; }
+#event-options input { accent-color:#a56334; }
+.sr-only { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); }
+html:not(.motion-enabled) *, html:not(.motion-enabled) *::before, html:not(.motion-enabled) *::after { scroll-behavior:auto !important; transition-duration:0s !important; }
+
+.rsvp-form:focus-within { z-index:3; }
+
+
+/* Keep each whole bell on its cord as the button swings around the hook. */
+.bell-1 { --cord-length: 66px; }
+.bell-2 { --cord-length: 93px; }
+.bell-3 { --cord-length: 56px; }
+.bell-4 { --cord-length: 26px; }
+.ring-bell { position: relative; }
+.ring-bell::before {
+  content: ""; position: absolute; top: 0; left: calc(50% - 1px);
+  width: 2px; height: var(--cord-length);
+  background: repeating-linear-gradient(33deg,#96703c 0 2px,#d4ab68 2px 4px);
+}
+.ring-bell img { position: absolute; bottom: 0; left: 0; width: 100%; height: auto; display: block; user-select: none; }
+.temple-background, .bell-frame, .couple-name { pointer-events: none; }
+.loose-petal { position: absolute; top: 85%; left: 49%; width: 10px; height: auto; pointer-events: none; }
+.name-line, .name-letter, .joining-script { display: inline-block; }
+.name-line { white-space: nowrap; }
+.joining-script { padding: .16em .32em; margin: -.16em -.32em; }
+.groom { --word-delay: var(--first-delay, 1.3s); }
+.bride { --word-delay: var(--second-delay, 2.3s); }
+.arch-spray {
+  position: absolute; top: -9px; width: 65px; height: auto;
+  aspect-ratio: 413/572; pointer-events: none;
+}
+.spray-left { left: 1.6%; transform: rotate(-29deg); }
+.spray-right { right: 1.6%; transform: scaleX(-1) rotate(-25deg); }
+.arch-spray img { display: block; user-select: none; }
+.painted-sprig { width: 100%; height: auto; transform-origin: 49% 10%; }
+.painted-flower { position: absolute; top: 14%; right: 0; width: 40%; height: auto; transform-origin: 45% 26%; }
+.motion-enabled.opening-replay .name-letter {
+  animation:unfold-letter 1.1s cubic-bezier(.2,.72,.22,1) backwards;
+  animation-delay:calc(var(--word-delay,.45s) + var(--order) * 85ms);
+  transform-origin:55% 85%;
+}
+.motion-enabled.opening-replay .joining-script { animation:write-joining-word 1.1s cubic-bezier(.32,.7,.24,1) var(--join-delay, 1.85s) backwards; }
+.motion-enabled.opening-running .painted-sprig { animation:sway-sprig 3.4s ease-in-out infinite alternate; }
+.motion-enabled.opening-running .spray-right .painted-sprig { animation-duration:4s; animation-delay:-2s; }
+.motion-enabled.opening-running .painted-flower { animation:nod-flower 3.2s ease-in-out -1s infinite alternate; }
+.motion-enabled.opening-running .spray-right .painted-flower { animation-duration:3.8s; animation-delay:-2s; }
+.motion-enabled .arch-asleep .arch-spray img { animation-play-state:paused; }
+@keyframes unfold-letter {
+  from { opacity: 0; transform: translateY(.56em) rotate(8deg) scale(.95); }
+  70% { opacity: 1; }
+  to { opacity: 1; transform: none; }
+}
+@keyframes write-joining-word {
+  from { clip-path: inset(0 100% 0 0); opacity: .2; }
+  to { clip-path: inset(0 -3% 0 -3%); opacity: 1; }
+}
+@keyframes sway-sprig { from { transform: rotate(-5.5deg); } to { transform: rotate(5.5deg); } }
+@keyframes nod-flower { from { transform: translateY(-2px) rotate(-7deg); } to { transform: translateY(3px) rotate(6deg); } }
+
+/* One viewport overlay covers every section and stays inside the portrait margins. */
+.falling-garden {
+  --fall-distance:100vh;
+  position:fixed; z-index:20; inset:0; max-width:430px; margin-inline:auto;
+  pointer-events:none; overflow:hidden; user-select:none; contain:strict;
+}
+@supports (height:100dvh) { .falling-garden { --fall-distance:100dvh; } }
+.fall-path, .falling-piece { display:block; }
+.fall-path { position:absolute; top:-28px; left:var(--x); width:var(--size); opacity:0; }
+.falling-piece { width:100%; aspect-ratio:1; background: center / contain no-repeat; }
+.falling-piece.petal { background-image:url("../images/c5ffc8f8071bf9d5.png"); aspect-ratio:386/318; }
+.falling-piece.rose { background-image:url("../images/191da7b849b4a5ad.webp"); }
+.falling-piece.marigold { background-image:url("../images/888814fec15a85ae.webp"); }
+.falling-piece.leaf {
+  /* Isolate the upper olive leaf from the same painted sprig used in the arch. */
+  aspect-ratio:91/126; background-image:url("../images/67543c9d969d2588.webp");
+  background-size:454% auto; background-position:89% 1.1%;
+  clip-path:polygon(0 45%,8% 29%,28% 13%,67% 2%,100% 0,88% 11%,89% 39%,85% 62%,64% 82%,36% 100%,23% 89%,11% 72%);
+}
+.motion-enabled .fall-path { animation: fall-through-page var(--period) linear calc(var(--phase) - var(--scroll-time,0s)) infinite; }
+.motion-enabled .falling-piece { animation: flutter 3.7s ease-in-out calc(var(--phase) - var(--scroll-time,0s)) infinite alternate; }
+.motion-enabled .fall-path:nth-child(3n) .falling-piece { animation-duration:2.6s; animation-direction:alternate-reverse; }
+.motion-enabled .fall-path:nth-child(2n) .falling-piece { animation-duration:4.6s; }
+@keyframes fall-through-page {
+  0% { opacity:0; transform:translate3d(0,0,0); }
+  9% { opacity:.8; }
+  86% { opacity:.79; }
+  100% { opacity:0; transform:translate3d(var(--drift),calc(var(--fall-distance) + 56px),0); }
+}
+@keyframes flutter {
+  0% { transform:translateX(-9px) rotate(-38deg) scaleX(.71); }
+  50% { transform:translateX(5px) rotate(12deg) scaleX(1); }
+  100% { transform:translateX(13px) rotate(62deg) scaleX(.65); }
+}
+
+.scroll-cue {
+  position:fixed; z-index:19; bottom:max(15px,env(safe-area-inset-bottom)); left:50%;
+  transform:translateX(-50%); margin:0; padding:10px 20px 12px; text-align:center;
+  font:500 15px/1.15 "Minion Pro Regular",Georgia,serif; color:#593316;
+  background:radial-gradient(ellipse at center,#fff4de 15%,#fff4dee6 42%,transparent 74%);
+  pointer-events:none;
+}
+.scroll-cue::after {
+  display:block; content:""; width:7px; height:7px; border:solid currentColor; border-width:0 1.5px 1.5px 0;
+  margin:3px auto 0; transform:rotate(45deg);
+}
+
+
+/* ---- Nikah & Walima additions ---------------------------------------------------------------- */
+/* The Bismillah: bundled Amiri Naskh so shaping and diacritics are identical on every device. */
+.vakratunda-shlok {
+  max-width: 290px;
+  gap: 7px;
+  white-space: normal;
+  text-align: center;
+  justify-content: center;
+}
+.vakratunda-shlok .bismillah {
+  margin: 0;
+  color: #65401e;
+  font: 400 21px/1.75 "Amiri", "Noto Naskh Arabic", "Scheherazade New", "Traditional Arabic", serif;
+  unicode-bidi: isolate;
+  text-wrap: balance;
+}
+.vakratunda-shlok .bismillah[hidden], .vakratunda-shlok .bismillah-translation[hidden], .god-details[hidden] { display: none; }
+.vakratunda-shlok .type--detail {
+  margin: 0;
+  color: #65401e;
+  font: 14px/1.4 "Minion Pro Regular", Georgia, serif;
+  font-feature-settings: normal;
+  text-wrap: balance;
+}
+/* Hanging lanterns on their cords. */
+.ring-bell img {
+  left: 50%;
+  width: min(96%, 43px);
+  max-height: 78px;
+  object-fit: contain;
+  transform: translateX(-50%);
+}
+.ring-bell::before { height: auto; bottom: 30px; }
+.bell-1, .bell-2, .bell-3, .bell-4 { margin-top: 16px; }
+/* Gold band that completes the top of the floral arch (keeps the arch whole at every width). */
+.arch-crown {
+  position: absolute;
+  bottom: calc(100% - 1px);
+  left: 0;
+  width: 100%;
+  height: 26px;
+  display: block;
+}
+.content-group-location { gap: 30px; }
+/* Venue sample marker and contacts */
+.venue-note { margin: 8px 0 0; font: 13px/1.4 system-ui, sans-serif; color: #8a4a22; }
+.venue-note[hidden] { display: none; }
+.contact-row { display: grid; gap: 4px; margin-top: 14px; text-align: center; }
+.contact-row[hidden] { display: none; }
+.contact-item { margin: 0; font: 14px/1.4 "Minion Pro Medium", Georgia, serif; color: #653418; }
+.contact-item a { color: #7e4528; }
+.rsvp-draft { width: 100%; box-sizing: border-box; padding: 10px 12px; border: 1px solid #dcd2c5; border-radius: 12px; resize: vertical; font: 14px/1.4 system-ui, sans-serif; color: #6e3704; }
+.rsvp-draft[hidden] { display: none; }
+/* The fountain finale: the RSVP card dissolves into the garden and the timer sits in the quiet sky. */
+.garden-finale { width: 100%; background: #fff0e1; }
+.garden-finale .rsvp { position: relative; z-index: 2; }
+.countdown-scene {
+  display: grid;
+  grid-template-columns: 1fr;
+  align-items: start;
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  margin-top: -18px;
+}
+.countdown-art, .countdown-panel { grid-area: 1 / 1; }
+.countdown-art {
+  display: block;
+  width: 100%;
+  height: auto;
+  mask-image: linear-gradient(to bottom, transparent, #0009 18%, #000 34%);
+  -webkit-mask-image: linear-gradient(to bottom, transparent, #0009 18%, #000 34%);
+}
+.countdown-panel {
+  z-index: 1;
+  display: grid;
+  justify-items: center;
+  justify-self: center;
+  gap: 9px;
+  width: min(calc(100% - 64px), 280px);
+  margin-top: 29.8%;
+  padding: 0;
+  text-align: center;
+  color: #633118;
+  text-shadow: 0 1px 4px #fff1dc, 0 0 12px #fff1dcb0;
+}
+.countdown-panel .timer-heading {
+  margin: 0;
+  color: inherit;
+  font: 600 clamp(24px, 7.2vw, 29px)/1.14 "Minion Pro Semibold", Georgia, serif;
+  text-wrap: balance;
+}
+.countdown-panel .timer-date { font-size: clamp(14px, 4vw, 16px); }
+.countdown-panel .timer-date[hidden] { display: none; }
+.countdown-panel .countdown-timer {
+  width: 100%;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0;
+  padding-top: 3px;
+}
+.countdown-panel .countdown-timer > div {
+  padding: 4px 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: inherit;
+}
+.countdown-panel .countdown-timer > div + div { border-left: 1px solid #a8784670; }
+.countdown-panel .timer-value { font-size: clamp(21px, 6.2vw, 25px); }
+.countdown-panel .countdown-divider { width: 164px; }
+.countdown-panel .timer-message { color: inherit; }
+/* Hidden tab: continuous CSS effects stop until the guest comes back. */
+.page-hidden .fall-path, .page-hidden .falling-piece, .page-hidden .arch-spray img, .page-hidden .gate-trigger span { animation-play-state: paused !important; }
+
+
+/* ==== Refinement pass ========================================================================== */
+/* One design pixel in the sections that flow below the scaled artwork, so their type and spacing keep the
+   same proportion to the artwork at every phone width (the artwork is a 430 px design scaled to the screen). */
+.flow-section { --u: calc(min(100vw, 430px) / 430); }
+
+/* Cover: four lanterns, mirrored. Short cords outside, long cords inside, clear of the names. */
+.bell-1, .bell-2, .bell-3, .bell-4 { top: 0; margin-top: 14px; }
+.bell-3 { left: 12px; right: auto; width: 40px; height: 128px; }
+.bell-2 { left: 50px; right: auto; width: 46px; height: 182px; }
+.bell-1 { left: auto; right: 50px; width: 46px; height: 182px; }
+.bell-4 { left: auto; right: 12px; width: 40px; height: 128px; }
+.ring-bell img { width: min(100%, 44px); max-height: 80px; filter: drop-shadow(0 3px 5px #7a4a1a40); }
+
+/* Scroll cue: lettering on the carpet, no patch behind it. */
+.scroll-cue {
+  padding: 8px 18px 10px;
+  background: none;
+  color: #5a3115;
+  font: 500 14px/1.15 "Minion Pro Medium", Georgia, serif;
+  letter-spacing: .12em;
+  text-shadow: 0 0 3px #fff5e2, 0 0 9px #fff5e2, 0 0 16px #fff5e2;
+}
+.arrived .scroll-cue, .arrived .motion-controls { animation: arrive-in 1.1s cubic-bezier(.2,.7,.25,1) 1.5s backwards; }
+@keyframes arrive-in { from { opacity: 0; translate: 0 12px; } }
+
+/* Family card: a quiet rule after the invocation, larger reading sizes, the dates at a glance. */
+.god-details { gap: 9px; padding-bottom: 10px; }
+.vakratunda-shlok .bismillah { font-size: 23px; line-height: 1.7; }
+.vakratunda-shlok .type--detail { font-size: 14px; line-height: 1.38; max-width: 250px; }
+.family-rule { display: flex; align-items: center; gap: 9px; width: 168px; margin-top: 2px; }
+.family-rule[hidden] { display: none; }
+.family-rule::before, .family-rule::after { content: ""; flex: 1; height: 1px; background: linear-gradient(90deg, #c4915400, #c49154); }
+.family-rule::after { transform: scaleX(-1); }
+.family-rule img { display: block; width: 15px; height: 15px; }
+.family-details { gap: 11px; }
+.type-with-the-heavenly-blessings-from { font-size: 15px; letter-spacing: .015em; }
+.type-late-shri-rajmani-pathak-smt-ambika- { font-size: 13.5px; }
+.type-with-immense-joy-and-happiness-the-p { font-size: 15px; line-height: 1.32; }
+.type-g-s-o-shri-rajmani-pathak-smt-ambika { font-size: 13.5px; }
+.invitation-text-para { text-wrap: balance; }
+.family-dates { display: grid; justify-items: center; gap: 4px; width: 100%; margin-top: 8px; }
+.family-dates[hidden], .family-dates p[hidden] { display: none; }
+.family-dates::before { content: ""; width: 132px; height: 1px; margin-bottom: 10px; background: linear-gradient(90deg, #c4915400, #c49154, #c4915400); }
+.family-dates-range { margin: 0; color: #8f4114; font: 600 17.5px/1.2 "Minion Pro Semibold", Georgia, serif; letter-spacing: .035em; }
+.family-dates-place { margin: 0; color: #9a5a2c; font: 500 12.5px/1.3 "Minion Pro Medium", Georgia, serif; letter-spacing: .2em; text-indent: .2em; text-transform: uppercase; text-wrap: balance; }
+
+/* Celebration plaques: titles that read at arm's length, text centred on the plate. */
+.event-card { padding: 33px 13px 70px; }
+.event-card-data { gap: 7px; min-height: 120px; max-height: 128px; }
+.type-ring-ceremony { font-size: 18.5px; line-height: 1.12; letter-spacing: .01em; }
+.type-event-date { font-size: 13.5px; line-height: 1.2; }
+.type-pune-maharashtra { font-size: 12.5px; line-height: 1.25; }
+.event-details { gap: 2px; }
+.event-time p { color: #8f4114; letter-spacing: .04em; }
+
+/* Story frame: the eight-pointed star of the door lattice where the pack had a lotus. */
+.story-star { position: absolute; z-index: 1; top: 42px; left: 50%; width: 30px; height: 30px; margin-left: -15px; display: block; }
+.gallery-stage { background: transparent; }
+
+/* Venue */
+.type-looking-forward-to-see-you { font-size: calc(27 * var(--u)); }
+.flow-section .map { gap: calc(20 * var(--u)); }
+.venue-widget { gap: calc(14 * var(--u)); }
+.map-panel { height: calc(290 * var(--u)); border: 1px solid #e6c99c; border-radius: 20px; box-shadow: 0 8px 26px #7a4a1a1f; }
+.address-panel {
+  padding: calc(20 * var(--u)) calc(18 * var(--u)) calc(22 * var(--u));
+  border: 1px solid #e6c391;
+  border-radius: 20px;
+  background: linear-gradient(180deg, #f8e4c3, #f2d5aa);
+  box-shadow: 0 8px 26px #7a4a1a14;
+  text-align: center;
+}
+.venue-title { font: 600 calc(22 * var(--u))/1.22 "Minion Pro Semibold", Georgia, serif; text-wrap: balance; }
+.venue-address { margin-top: 6px; font: 500 calc(16.5 * var(--u))/1.35 "Minion Pro Medium", Georgia, serif; text-wrap: balance; }
+.venue-note { margin: 10px auto 0; max-width: 300px; color: #8a4a22; font: italic 400 max(13px, calc(13.5 * var(--u)))/1.4 "Minion Pro Regular", Georgia, serif; text-wrap: balance; }
+.map-actions { justify-content: center; gap: 10px; margin-top: 16px; }
+.map-google, .copy-address {
+  justify-content: center;
+  min-height: 46px;
+  padding: 6px 20px;
+  border: 1px solid #8f5330;
+  border-radius: 99px;
+  background: #fff8ec;
+  color: #6a3618;
+  font: 500 15px/1.2 "Minion Pro Medium", Georgia, serif;
+  letter-spacing: .03em;
+  transition: transform .2s ease, box-shadow .2s ease, background-color .2s ease;
+}
+.map-google { border-color: #7a4023; background: linear-gradient(180deg, #8d4f2d, #733a1f); color: #fff6e6; box-shadow: 0 4px 12px #6b34183d; }
+.map-google:hover, .copy-address:hover, .share-invitation:hover { transform: translateY(-1px); }
+.map-google:active, .copy-address:active, .share-invitation:active, .rsvp-send:active { transform: scale(.98); }
+.map-fallback { font: 14px/1.4 "Minion Pro Medium", Georgia, serif; }
+
+/* RSVP */
+.flow-section .rsvp { gap: calc(22 * var(--u)); }
+.rsvp-form form {
+  gap: 13px;
+  padding: calc(24 * var(--u)) calc(20 * var(--u));
+  border: 1px solid #ecd4ad;
+  border-radius: 24px;
+  background: #fffaf2;
+  box-shadow: 0 10px 30px #7a4a1a1c;
+}
+.rsvp-title { margin-bottom: 3px; color: #5f250f; font: 600 calc(21 * var(--u))/1.25 "Minion Pro Semibold", Georgia, serif; text-wrap: balance; }
+.rsvp-input { min-height: 50px; border-color: #dcc5a2; border-radius: 14px; background-color: #fffdf8; color: #5f250f; }
+.rsvp-input::placeholder { color: #9b8571; }
+.rsvp-select, select.rsvp-input { color: #9b8571; }
+.rsvp-select.filled, select.rsvp-input.filled { color: #5f250f; }
+#event-options { border-color: #e6cfa9; border-radius: 14px; box-shadow: 0 12px 30px #6b34182e; }
+#event-options label { font: 16px/1.2 "Minion Pro Regular", Georgia, serif; color: #5f250f; }
+.rsvp-send {
+  min-height: 52px;
+  border-radius: 99px;
+  font: 500 17px/1.2 "Minion Pro Medium", Georgia, serif;
+  letter-spacing: .03em;
+  box-shadow: 0 6px 16px #6b341833;
+  transition: transform .2s ease, opacity .2s ease, box-shadow .2s ease;
+}
+.rsvp-send.copy { background: linear-gradient(180deg, #8d4f2d, #733a1f); color: #fff6e6; }
+.rsvp-send.whatsapp { background: linear-gradient(180deg, #1fc45c, #14a548); }
+.rsvp-send[aria-disabled="true"] { opacity: .78; box-shadow: none; }
+.rsvp-status { color: #8a3b1c; font: 500 14.5px/1.4 "Minion Pro Medium", Georgia, serif; }
+.rsvp-note { max-width: 310px; margin-inline: auto; color: #866651; font: 400 13.5px/1.42 "Minion Pro Regular", Georgia, serif; text-wrap: balance; }
+.rsvp-draft { font: 15px/1.4 "Minion Pro Regular", Georgia, serif; border-radius: 14px; }
+.contact-item { font-size: 15px; }
+.share-row { margin-top: 18px; }
+.share-invitation { min-height: 46px; padding: 8px 24px; border-color: #8f5330; background: #fff8ec; font: 500 15px/1.2 "Minion Pro Medium", Georgia, serif; letter-spacing: .03em; transition: transform .2s ease; }
+
+/* Countdown: serif numerals in the quiet sky, the art dissolving into the closing words. */
+.countdown-scene { margin-top: calc(-18 * var(--u)); }
+.countdown-art {
+  mask-image: linear-gradient(to bottom, transparent, #0009 18%, #000 34%, #000 84%, transparent 99.5%);
+  -webkit-mask-image: linear-gradient(to bottom, transparent, #0009 18%, #000 34%, #000 84%, transparent 99.5%);
+}
+.countdown-panel { gap: calc(9 * var(--u)); width: min(calc(100% - 64px), calc(292 * var(--u))); }
+.countdown-panel .timer-heading { font-size: calc(30 * var(--u)); }
+.countdown-panel .timer-date { font-size: calc(15.5 * var(--u)); letter-spacing: .02em; }
+.countdown-panel .countdown-divider { width: calc(164 * var(--u)); }
+.countdown-panel .countdown-timer { font-family: "Minion Pro Semibold", Georgia, serif; }
+.countdown-panel .timer-value { font-size: calc(29 * var(--u)); font-weight: 600; font-variant-numeric: tabular-nums lining-nums; }
+.countdown-panel .timer-unit { font: 500 calc(10.5 * var(--u))/1.2 "Minion Pro Medium", Georgia, serif; letter-spacing: .16em; text-indent: .16em; text-transform: uppercase; }
+.countdown-panel .timer-message { font-size: calc(16.5 * var(--u)); }
+.closing {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  justify-items: center;
+  gap: calc(9 * var(--u));
+  margin-top: calc(-58 * var(--u));
+  padding: calc(40 * var(--u)) 24px calc(96px + env(safe-area-inset-bottom));
+  background: linear-gradient(180deg, #fff0e100, #fff0e1 calc(54 * var(--u)));
+  text-align: center;
+}
+.closing-star { display: block; width: calc(30 * var(--u)); height: calc(30 * var(--u)); }
+.closing-line { margin: 0; color: #7a4526; font: 500 calc(17 * var(--u))/1.35 "Minion Pro Medium", Georgia, serif; letter-spacing: .02em; text-wrap: balance; }
+.closing-line[hidden], .closing-names[hidden] { display: none; }
+.closing-names { margin: 0; color: #b5551d; font: 400 calc(46 * var(--u))/1.05 "Gelgira Regular", "Gelgira Regular Placeholder", Georgia, serif; text-wrap: balance; }
+
+/* Controls: present but quiet. */
+.motion-controls { gap: 8px; }
+.motion-controls button {
+  min-height: 38px;
+  min-width: 38px;
+  border-color: #c9a06f;
+  background: #fff8ecd9;
+  box-shadow: 0 2px 8px #592f241c;
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+}
+@media (max-width: 480px) { .motion-controls button { width: 38px; } }
+
+/* Wider screens: the invitation is a lit column on a warm ground. */
+html, body { background: #e9dfd0; }
+body { background: #e9dfd0 radial-gradient(ellipse 90% 70% at 50% 0, #f7eddd, #ebe1d2 55%, #dfd2be); background-attachment: fixed; }
+.invitation { box-shadow: 0 0 0 1px #c9b08d2e, 0 0 60px #7553331f; }
+
+/* The flock keeps to the open sky between the names and the dome. */
+.birds { top: 130px; }
+/* Short screens: the cue is only its chevron, at the foot of the screen, so it never sits on the couple. */
+@media (max-height: 660px) {
+  .has-js .scroll-cue { bottom: max(10px, env(safe-area-inset-bottom)); padding: 6px 16px 10px; font-size: 0; letter-spacing: 0; }
+  .scroll-cue::after { width: 9px; height: 9px; filter: drop-shadow(0 0 3px #fff5e2) drop-shadow(0 0 6px #fff5e2); }
+}
+/* Closing names: each name stays whole; they share a line when they fit and stack when they do not. */
+.closing-names { width: 100%; overflow-wrap: anywhere; }
+.closing-name, .closing-amp { display: inline-block; white-space: nowrap; }
+/* Long first name on the cover: only the corner lanterns, hung short, so nothing crosses the name. */
+.long-names .bell-1, .long-names .bell-2 { display: none; }
+.long-names .bell-3, .long-names .bell-4 { height: 80px; margin-top: 8px; }
+.closing { grid-template-columns: minmax(0, 1fr); }   /* the column never grows past the screen, so long names are measured against it */
+.closing-names { min-width: 0; }
+
+/* ==== Pass 3 (5 Dec): readability, stationery cards, story, gallery, sheets ============================ */
+/* The artwork is a 430 px drawing scaled to the screen. --k (set by scroll-motion.js) is 1 / that scale, so
+   max(design size, real size × --k) keeps text at least "real size" on narrow phones without shrinking the rest. */
+.design-page { --k: 1; }
+
+/* Hero: a soft pool of light on the couple's path and a gentle settling of the edges draw the eye to them. */
+.temple::after {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 30%;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 30% 16% at 46.5% 51%, #fff4d2 0%, #fff4d200 72%),
+    radial-gradient(ellipse 85% 48% at 46.5% 50%, #00000000 52%, #5b30101f 100%);
+  mix-blend-mode: soft-light;
+  -webkit-mask-image: linear-gradient(#0000, #000 28%, #000 70%, #0000);
+  mask-image: linear-gradient(#0000, #000 28%, #000 70%, #0000);
+}
+
+/* Family card */
+.vakratunda-shlok .type--detail { font-size: max(14px, calc(13px * var(--k))); max-width: 262px; line-height: 1.4; }
+.type-with-the-heavenly-blessings-from { font-size: max(15px, calc(14px * var(--k))); }
+.type-late-shri-rajmani-pathak-smt-ambika- { font-size: max(14px, calc(13px * var(--k))); letter-spacing: .02em; }
+.type-with-immense-joy-and-happiness-the-p { font-size: max(15.5px, calc(14px * var(--k))); line-height: 1.4; }
+.type-g-s-o-shri-rajmani-pathak-smt-ambika { font-size: max(14px, calc(13px * var(--k))); letter-spacing: .01em; }
+.family-dates-range { font-size: max(18px, calc(15.5px * var(--k))); }
+.family-dates-place { font-size: max(12.5px, calc(11.5px * var(--k))); }
+
+/* Celebration cards: wider plates on the same arch, text kept inside the plate's panel, readable at 320 px. */
+.all-events { width: 100%; gap: 26px 14px; }
+.event-card { width: 162px; height: auto; min-height: 0; aspect-ratio: 450 / 696; padding: 0; transition: transform .35s cubic-bezier(.2,.7,.25,1), filter .35s ease; }
+.event-card > .fill img { filter: drop-shadow(0 10px 14px #6b34182b); }
+.event-card-data { position: absolute; inset: 14% 9% 31%; width: auto; min-height: 0; max-height: none; justify-content: center; gap: 6px; overflow: visible; }
+.type-ring-ceremony { font-size: max(19px, calc(15.5px * var(--k))); }
+.type-event-date { font-size: max(14px, calc(12.5px * var(--k))); }
+.type-pune-maharashtra { font-size: max(13px, calc(12.5px * var(--k))); line-height: 1.22; text-wrap: balance; }
+.event-time p { font-family: "Minion Pro Semibold", Georgia, serif; font-weight: 600; letter-spacing: .05em; }
+.event-card.is-action { cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.event-card.is-action:hover { transform: translateY(-3px); }
+.event-card.is-action:active { transform: scale(.975); }
+.event-card.is-action:focus-visible { outline: none; }
+.event-card.is-action:focus-visible > .fill { outline: 3px solid #b5551d; outline-offset: 4px; border-radius: 48% 48% 14px 14px / 30% 30% 14px 14px; }
+.events-hint {
+  display: inline-flex; align-items: center; gap: 7px; margin: 2px 0 0; color: #8f4114;
+  font: 500 max(13.5px, calc(12.5px * var(--k)))/1.3 "Minion Pro Medium", Georgia, serif; letter-spacing: .02em;
+}
+.events-hint svg { flex: none; }
+.timeline-subtext p { font-size: max(14.5px, calc(13px * var(--k))) !important; }
+
+/* Story: the couple's names inside the frame, the words larger and centred in its panel. */
+.meet-story-text { top: 92px; bottom: 100px; left: 30px; right: 30px; width: auto; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 10px; }
+.story-names { margin: 0; color: #b5551d; font: 400 max(34px, calc(27px * var(--k)))/1.05 "Gelgira Regular", "Gelgira Regular Placeholder", Georgia, serif; text-align: center; text-wrap: balance; }
+.story-names[hidden] { display: none; }
+.story-amp { color: #c4915a; font-size: .8em; }
+.story-copy { font-size: max(15px, calc(13px * var(--k))); line-height: 1.45; }
+
+/* Gallery: without the couple's own photographs the wheel is left out; the portrait carries the section. */
+.no-wheel .photo-gallery { display: none; }
+.no-wheel .photo-gallery-text { position: relative; top: auto; padding: 34px 0 6px; }
+.type-a-little-glimpse-of { font-size: max(26px, calc(22px * var(--k))) !important; }
+.gallery-wheel img { cursor: zoom-in; }
+.couple-photo-venue-background.is-action { cursor: zoom-in; -webkit-tap-highlight-color: transparent; }
+.couple-photo-venue-background.is-action:focus-visible { outline: 3px solid #b5551d; outline-offset: -6px; }
+
+/* Venue */
+.venue-note { font-style: normal; color: #8a4a22; }
+
+/* RSVP: clear invalid fields, a confirmed copy, a calm note. */
+.rsvp-input[aria-invalid="true"] { border-color: #b8462a; box-shadow: 0 0 0 3px #b8462a1f; }
+.rsvp-input:focus-visible { outline: none; border-color: #a4673f; box-shadow: 0 0 0 3px #c4915a40; }
+.rsvp-status.is-done { color: #3f6b2e; }
+.rsvp-send.copy.done { background: linear-gradient(180deg, #5f7f3e, #4b6930); }
+.rsvp-note { font-size: 14px; color: #7a5a45; }
+
+/* Countdown */
+.countdown-panel .timer-value { font-size: calc(32 * var(--u)); }
+.countdown-panel .timer-unit { font-size: max(11px, calc(11.5 * var(--u))); letter-spacing: .1em; text-indent: .1em; }
+
+/* Floating controls: quiet, out of the way while scrolling or typing, a full touch target. */
+.motion-controls { right: max(12px, env(safe-area-inset-right)); bottom: max(12px, env(safe-area-inset-bottom)); }
+.motion-controls button { position: relative; min-height: 40px; min-width: 40px; background: #fff8ecc7; }
+.motion-controls button::after { content: ""; position: absolute; inset: -4px; }
+.motion-controls.scrolling { opacity: 0; transform: translateY(8px); pointer-events: none; }
+@media (max-width: 480px) { .motion-controls button { width: 40px; } }
+.dialog-open .motion-controls { opacity: 0; pointer-events: none; }
+
+/* Petals: fewer, softer, and resting where guests read and type. */
+.falling-garden { transition: opacity 1.2s ease; }
+.falling-garden.resting { opacity: 0; }
+
+/* Event sheet */
+.dialog-open, .dialog-open body { overflow: hidden; }
+.event-sheet {
+  position: fixed; inset: auto 0 0; margin: 0 auto; width: min(100%, 430px); max-width: 100%; max-height: 88dvh; overflow: auto;
+  border: 0; border-radius: 26px 26px 0 0; padding: 14px 24px calc(22px + env(safe-area-inset-bottom));
+  background: #fffaf2 radial-gradient(ellipse 80% 40% at 50% 0, #fbe9cc, #fffaf200); color: #5f250f; text-align: center;
+  box-shadow: 0 -12px 44px #2a140640;
+}
+.event-sheet::backdrop { background: #2a14065c; }
+.event-sheet[open] { animation: sheet-in .48s cubic-bezier(.2,.8,.2,1); }
+.event-sheet[open]::backdrop { animation: fade-in .4s ease; }
+.event-sheet.closing { animation: sheet-out .24s ease-in forwards; }
+.event-sheet.closing::backdrop { animation: fade-out .24s ease-in forwards; }
+@keyframes sheet-in { from { transform: translateY(100%); } }
+@keyframes sheet-out { to { transform: translateY(100%); } }
+@keyframes fade-in { from { opacity: 0; } }
+@keyframes fade-out { to { opacity: 0; } }
+.sheet-grip { display: block; width: 42px; height: 4px; margin: 0 auto 14px; border-radius: 4px; background: #e2c9a3; }
+.sheet-star { display: block; width: 26px; height: 26px; margin: 0 auto 6px; }
+.sheet-title { margin: 0; color: #5f250f; font: 400 40px/1.1 "Gelgira Regular", "Gelgira Regular Placeholder", Georgia, serif; }
+.sheet-when { display: grid; gap: 2px; margin: 10px 0 0; font: 600 17px/1.35 "Minion Pro Semibold", Georgia, serif; color: #8f4114; }
+.sheet-time { font: 500 15.5px/1.35 "Minion Pro Medium", Georgia, serif; letter-spacing: .04em; color: #6a3618; }
+.sheet-place { margin: 8px auto 0; max-width: 300px; font: 400 15px/1.4 "Minion Pro Regular", Georgia, serif; color: #7a5a45; text-wrap: balance; }
+.sheet-place[hidden] { display: none; }
+.sheet-actions { display: grid; gap: 10px; margin-top: 20px; }
+.sheet-button {
+  display: inline-flex; align-items: center; justify-content: center; gap: 9px; min-height: 50px; padding: 8px 20px;
+  border: 1px solid #c9a06f; border-radius: 99px; background: #fffdf8; color: #6a3618; text-decoration: none; cursor: pointer;
+  font: 500 16px/1.2 "Minion Pro Medium", Georgia, serif; letter-spacing: .02em; transition: transform .2s ease, background-color .2s ease;
+}
+.sheet-button.primary { border-color: #7a4023; background: linear-gradient(180deg, #8d4f2d, #733a1f); color: #fff6e6; box-shadow: 0 6px 16px #6b341833; }
+.sheet-button:hover { transform: translateY(-1px); }
+.sheet-button:active { transform: scale(.98); }
+.sheet-button[hidden] { display: none; }
+.sheet-all { margin-top: 14px; padding: 10px 12px; border: 0; background: none; color: #8f4114; font: 500 14.5px/1.3 "Minion Pro Medium", Georgia, serif; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.sheet-all[hidden] { display: none; }
+.sheet-status { min-height: 1.3em; margin: 4px 0 0; color: #3f6b2e; font: 500 14px/1.3 "Minion Pro Medium", Georgia, serif; }
+.sheet-close { position: absolute; top: 12px; right: 12px; display: grid; place-items: center; width: 40px; height: 40px; border: 1px solid #e6cfa9; border-radius: 50%; background: #fffaf2; color: #6a3618; cursor: pointer; }
+.sheet-button:focus-visible, .sheet-all:focus-visible, .sheet-close:focus-visible, .lightbox button:focus-visible { outline: 3px solid #c4915a; outline-offset: 3px; }
+
+/* Photograph, full size */
+.lightbox { inset: 0; width: 100%; height: 100%; max-width: 100%; max-height: 100%; margin: 0; padding: 0; border: 0; background: #170c05fa; color: #fff3de; }
+.lightbox[open] { display: grid; place-items: center; animation: fade-in .35s ease; }
+.lightbox.closing { animation: fade-out .24s ease-in forwards; }
+.lightbox::backdrop { background: transparent; }
+.lightbox-figure { display: grid; justify-items: center; gap: 12px; margin: 0; padding: 64px 16px calc(28px + env(safe-area-inset-bottom)); }
+.lightbox-figure img { display: block; max-width: min(94vw, 980px); max-height: 78dvh; border-radius: 14px; box-shadow: 0 20px 60px #0008; animation: photo-in .5s cubic-bezier(.2,.8,.2,1); }
+@keyframes photo-in { from { opacity: 0; transform: scale(.96); } }
+.lightbox-figure figcaption { max-width: 34em; font: 400 15px/1.4 "Minion Pro Regular", Georgia, serif; text-align: center; color: #f3dfc0; }
+.lightbox-figure figcaption[hidden] { display: none; }
+.lightbox-close, .lightbox-nav { position: absolute; display: grid; place-items: center; width: 44px; height: 44px; border: 1px solid #ffffff33; border-radius: 50%; background: #2a1406b3; color: #fff3de; cursor: pointer; }
+.lightbox-close { top: max(14px, env(safe-area-inset-top)); right: 14px; }
+.lightbox-nav { top: 50%; margin-top: -22px; }
+.lightbox-nav.prev { left: 10px; }
+.lightbox-nav.next { right: 10px; }
+.lightbox-nav[hidden] { display: none; }
+
+/* Entrance: the painting fades in once decoded instead of arriving in pieces. */
+.temple-gate .gate-stage { opacity: 0; transition: opacity .8s ease; }
+.temple-gate.ready .gate-stage { opacity: 1; }
+
+/* Reduced motion: nothing slides; sheets and photos simply appear. */
+@media (prefers-reduced-motion: reduce) {
+  .event-sheet[open], .event-sheet[open]::backdrop, .lightbox[open], .lightbox-figure img { animation: none; }
+  .event-card.is-action, .event-card.is-action:hover { transition: none; transform: none; }
+}
+
+/* Narrow phones: the family card's larger type needs a little more room, so the garden below moves down with it
+   (0 at 390 px and wider, about 46 design px at 320 px). The pavilions never sit on the dates. */
+.design-page .adjust-peacock-spacer { height: calc(1161px + max(0px, (var(--k) - 1.1) * 190px)); }
+@media (max-width: 374px) { .family-dates-place { letter-spacing: .13em; text-indent: .13em; } }
+/* The calendar hint wraps as centred text with its icon on the first line. */
+.events-hint { display: block; max-width: 300px; text-align: center; text-wrap: balance; }
+.events-hint svg { display: inline-block; margin-right: 6px; vertical-align: -1px; }
+.story-copy { font-size: max(15px, calc(12.6px * var(--k))); }
+/* Countdown on narrow phones: a wider panel and tighter labels so the four columns never touch. */
+@media (max-width: 374px) {
+  .countdown-panel { width: calc(100% - 36px); }
+  .countdown-panel .timer-unit { letter-spacing: .05em; text-indent: .05em; }
+}
+body:has(.rsvp-form form:focus-within) .motion-controls { opacity: 0; pointer-events: none; }
+
+/* ==== Pass 4 (7 Dec, client): tap the doors, sound, Save the Date, sign-off above the countdown ============ */
+
+/* ---------- Doors: the whole doorway is the button; a hand on the brass handle shows where to tap ---------- */
+.gate-trigger { padding: 0; z-index: 3; }
+.gate-trigger:focus-visible { outline: none !important; }
+.temple-gate:has(.gate-trigger:focus-visible) .tap-ring { outline: 3px solid #ffdc8a; outline-offset: 5px; }
+.tap-cue {
+  --rose: calc(var(--stage-w) * .205);          /* the rosette handle's width */
+  --hand: clamp(44px, calc(var(--stage-w) * .145), 62px);
+  --cycle: 2.8s;
+  position: absolute;
+  left: 50.09%;
+  top: 51.69%;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+  transition: opacity .35s ease;
+}
+.tap-ring, .tap-ripple, .tap-cue::before {
+  position: absolute;
+  left: calc(var(--d) * -.5);
+  top: calc(var(--d) * -.5);
+  width: var(--d);
+  height: var(--d);
+  border-radius: 50%;
+}
+/* A steady halo around the handle, breathing slowly. */
+.tap-ring { --d: calc(var(--rose) * 1.04); box-shadow: 0 0 0 1.5px #ffe7adb3, 0 0 18px 4px #ffd98a59, inset 0 0 14px 2px #ffe7ad40; }
+.motion-enabled .temple-gate:not([data-phase]) .tap-ring { animation: tap-halo 2.8s ease-in-out infinite; }
+@keyframes tap-halo { 50% { box-shadow: 0 0 0 2px #fff1c9, 0 0 28px 8px #ffd98a80, inset 0 0 18px 3px #ffe7ad66; } }
+/* The press lights the handle from within, and rings of light spread from it. */
+.tap-cue::before {
+  --d: calc(var(--rose) * 1.3);
+  content: "";
+  background: radial-gradient(circle, #fffbe8 0%, #ffe9a8cc 22%, #ffd77a55 46%, transparent 70%);
+  mix-blend-mode: screen;
+  opacity: 0;
+}
+.tap-ripple {
+  --d: calc(var(--rose) * 1.12);
+  border: 2.5px solid #fffbea;
+  box-shadow: 0 0 0 1px #3b220d4d, 0 0 20px 5px #ffe6a0cc, inset 0 0 14px 3px #ffe6a0aa;
+  opacity: 0;
+}
+.tap-hand {
+  position: absolute;
+  /* the fingertip (29.8, 12 of 64) rests on the handle, just below-right of its centre */
+  left: calc(var(--rose) * .12 - var(--hand) * .466);
+  top: calc(var(--rose) * .1 - var(--hand) * .19);
+  width: var(--hand);
+  height: var(--hand);
+  filter: drop-shadow(0 4px 6px #0a120d99);
+  transform-origin: 46.6% 19%;
+}
+.motion-enabled .temple-gate:not([data-phase]) .tap-cue::before { animation: tap-glow var(--cycle) ease-out .6s infinite both; }
+.motion-enabled .temple-gate:not([data-phase]) .tap-hand { animation: tap-hand var(--cycle) cubic-bezier(.4,0,.3,1) .6s infinite both; }
+.motion-enabled .temple-gate:not([data-phase]) .tap-ripple { animation: tap-ripple var(--cycle) cubic-bezier(.2,.7,.3,1) .6s infinite both; }
+.motion-enabled .temple-gate:not([data-phase]) .tap-ripple + .tap-ripple { animation-delay: 1.42s; }
+@keyframes tap-glow {
+  0%, 35% { opacity: 0; transform: scale(.6); }
+  41% { opacity: .95; transform: scale(1); }
+  70%, 100% { opacity: 0; transform: scale(1.12); }
+}
+@keyframes tap-hand {
+  0% { opacity: 0; transform: translate(18px, 22px) scale(1); }
+  14% { opacity: 1; }
+  32% { transform: translate(0, 0) scale(1); }
+  38% { transform: translate(0, 0) scale(.86); }
+  46% { transform: translate(0, 0) scale(1); }
+  74% { opacity: 1; transform: translate(4px, 5px) scale(1); }
+  90%, 100% { opacity: 0; transform: translate(16px, 20px) scale(1); }
+}
+@keyframes tap-ripple {
+  0%, 36% { opacity: 0; transform: scale(.45); }
+  40% { opacity: .95; }
+  78%, 100% { opacity: 0; transform: scale(1.4); }
+}
+html:not(.motion-enabled) .tap-hand { opacity: 1; }
+/* "Tap to open", just above the handle. */
+.tap-label {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 41.3%;
+  margin: 0;
+  display: flex;
+  justify-content: center;
+  transform: translateY(-50%);
+  pointer-events: none;
+  transition: opacity .35s ease;
+}
+.tap-label-text {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 7px 15px 6px;
+  border: 1px solid #e8c47ca6;
+  border-radius: 99px;
+  background: linear-gradient(180deg, #123323e6, #0a2117e6);
+  color: #ffe9b8;
+  box-shadow: 0 4px 14px #050b07a6, inset 0 1px 0 #ffe9b833;
+  font: 600 max(11px, calc(var(--stage-w) * .029))/1 "Minion Pro Semibold", "Minion Pro Medium", Georgia, serif;
+  letter-spacing: .26em;
+  text-indent: .26em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  text-shadow: 0 1px 3px #000c;
+}
+.tap-label-text::before, .tap-label-text::after { content: ""; width: 4px; height: 4px; background: #e8c47c; transform: rotate(45deg); }
+.motion-enabled .temple-gate:not([data-phase]) .tap-label-text { animation: tap-label 2.8s ease-in-out .6s infinite; }
+@keyframes tap-label { 38%, 50% { border-color: #fff0c4; box-shadow: 0 4px 14px #050b07a6, 0 0 16px #ffd98a66, inset 0 1px 0 #ffe9b833; } }
+.temple-gate[data-phase] :is(.tap-cue, .tap-label) { opacity: 0; }
+.page-hidden :is(.tap-ring, .tap-hand, .tap-ripple, .tap-label-text), .page-hidden .tap-cue::before { animation-play-state: paused !important; }
+
+/* ---------- Scroll reveals (as in the Ram Mandir invitation) ---------- */
+/* Each piece waits in its starting pose (scroll-motion.js sets it: offset, tilt, scale, opacity) and eases into
+   place once reached. Only compositor properties move, so the scroll stays smooth on phones. */
+.motion-enabled .rv {
+  opacity: var(--rv-o, 0);
+  translate: var(--rv-x, 0px) var(--rv-y, 26px); rotate: var(--rv-r, 0deg); scale: var(--rv-s, 1);
+  transition:
+    opacity calc(var(--rv-d, 1050ms) * .8) ease var(--rv-delay, 0ms),
+    translate var(--rv-d, 1050ms) cubic-bezier(.2,.7,.25,1) var(--rv-delay, 0ms),
+    rotate var(--rv-d, 1050ms) cubic-bezier(.2,.7,.25,1) var(--rv-delay, 0ms),
+    scale var(--rv-d, 1050ms) cubic-bezier(.2,.7,.25,1) var(--rv-delay, 0ms);
+  will-change: opacity, translate, rotate, scale;
+  backface-visibility: hidden;
+}
+.motion-enabled .rv.rv-in { opacity: 1; translate: 0 0; rotate: 0deg; scale: 1; }
+.motion-enabled .rv.rv-done { will-change: auto; transition: none; }
+/* Smooth writing of the cover names: each letter on its own layer only while it animates. */
+.motion-enabled.opening-replay .name-letter { will-change: transform, opacity; backface-visibility: hidden; }
+.motion-enabled.opening-settled .name-letter { will-change: auto; }
+
+/* ---------- Save the Date ---------- */
+.save-date {
+  display: grid;
+  justify-items: center;
+  gap: calc(8 * var(--u));
+  width: 100%;
+  padding: 0 clamp(16px, 5.6vw, 24px);
+  text-align: center;
+}
+.save-date[hidden] { display: none; }
+.save-date-eyebrow {
+  margin: 0;
+  color: #a4521f;
+  font: 600 max(11.5px, calc(12 * var(--u)))/1.2 "Minion Pro Semibold", Georgia, serif;
+  letter-spacing: .3em;
+  text-indent: .3em;
+  text-transform: uppercase;
+}
+.save-date-title {
+  margin: 0 0 calc(8 * var(--u));
+  color: #b5551d;
+  font: 400 calc(44 * var(--u))/1.05 "Gelgira Regular", "Gelgira Regular Placeholder", Georgia, serif;
+}
+.scratch { display: grid; justify-items: center; gap: 12px; width: 100%; }
+/* The card is an arch, like the doorway the guest came through. */
+.scratch-card {
+  position: relative;
+  isolation: isolate;
+  width: min(100%, 330px);
+  aspect-ratio: 33 / 31;
+  border-radius: 165px 165px 22px 22px / 118px 118px 22px 22px;
+  overflow: hidden;
+  background: radial-gradient(ellipse at 50% 30%, #fffdf7, #fdf1dc 62%, #f6e2c0);
+  box-shadow: 0 18px 36px #6b3a1a2e, 0 0 0 1px #d6ad73, inset 0 0 0 6px #fffaf1, inset 0 0 0 7px #e3c48f;
+  -webkit-user-select: none;
+  user-select: none;
+}
+.scratch-date {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: 1px;
+  padding: 16% 18px 9%;
+  color: #5f250f;
+}
+.scratch-date > [hidden] { display: none; }
+.sd-event { font: 600 12px/1.2 "Minion Pro Semibold", Georgia, serif; letter-spacing: .3em; text-indent: .3em; text-transform: uppercase; color: #a4521f; }
+.sd-weekday { margin-top: 4px; font: 400 25px/1.2 "Omeliana Regular", cursive; color: #a4521f; }
+.sd-day { font: 400 clamp(58px, 17vw, 70px)/.98 "Gelgira Regular", "Gelgira Regular Placeholder", Georgia, serif; color: #b5551d; }
+.sd-month { font: 600 14.5px/1.3 "Minion Pro Semibold", Georgia, serif; letter-spacing: .2em; text-indent: .2em; text-transform: uppercase; color: #6f3716; }
+.sd-rule { display: flex; align-items: center; gap: 8px; margin: 7px 0 5px; }
+.sd-rule i { width: 46px; height: 1px; background: linear-gradient(90deg, #c8955000, #c89550); }
+.sd-rule i:last-child { transform: scaleX(-1); }
+.sd-rule img { width: 16px; height: 16px; }
+.sd-time { font: 600 16px/1.3 "Minion Pro Semibold", Georgia, serif; color: #6f3716; letter-spacing: .04em; }
+.sd-place { max-width: 24ch; font: 14px/1.35 "Minion Pro Medium", Georgia, serif; color: #7a4526; text-wrap: balance; }
+.scratch-foil {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+  cursor: crosshair;
+  transition: opacity .9s ease;
+}
+.revealed .scratch-foil { opacity: 0; }
+/* Revealed: a glint crosses the card and the date glows warm for a moment. */
+.scratch-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  background: linear-gradient(105deg, #fff0 35%, #fff8e1cc 50%, #fff0 65%);
+  translate: -110% 0;
+  pointer-events: none;
+}
+.motion-enabled .revealed .scratch-card::after { animation: card-glint 1.5s cubic-bezier(.3,.1,.2,1) .35s both; }
+@keyframes card-glint { to { translate: 110% 0; } }
+.motion-enabled .revealed .scratch-date { animation: date-warm 1.8s ease-out both; }
+@keyframes date-warm { 0% { scale: .96; filter: brightness(1.18); } 100% { scale: 1; filter: none; } }
+.scratch-reveal {
+  min-height: 40px;
+  padding: 6px 14px;
+  border: 0;
+  background: none;
+  color: #8a5a3a;
+  font: 500 14px/1.2 "Minion Pro Medium", Georgia, serif;
+  text-decoration: underline dotted #c4935f;
+  text-underline-offset: 4px;
+  cursor: pointer;
+}
+.revealed .scratch-reveal { display: none; }
+.save-date-actions { display: grid; gap: 10px; width: min(100%, 330px); }
+.save-google, .save-ics {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  min-height: 50px;
+  padding: 8px 16px;
+  border-radius: 14px;
+  font: 600 15.5px/1.2 "Minion Pro Semibold", Georgia, serif;
+  letter-spacing: .01em;
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform .2s ease, box-shadow .2s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+.save-google { border: 1px solid #6f3716; background: linear-gradient(#8f5029, #6c3515); color: #fff3dc; box-shadow: 0 6px 16px #6f37162e, inset 0 1px 0 #ffffff26; }
+.save-ics { min-height: 46px; border: 1px solid #a8683a; background: #fffaf1; color: #6f3716; font-size: 15px; }
+:is(.save-google, .save-ics):active { transform: translateY(1px) scale(.985); }
+:is(.save-google, .save-ics):focus-visible { outline: 3px solid #d9a05b; outline-offset: 3px; }
+.motion-enabled .revealed .save-google { animation: save-call 1.9s ease-in-out .9s 2; }
+@keyframes save-call { 50% { box-shadow: 0 6px 16px #6f37162e, 0 0 0 6px #e9b9604d, inset 0 1px 0 #ffffff26; } }
+
+/* ---------- The sign-off, then the countdown on the fountain, the picture running to the very bottom ---------- */
+/* The sign-off sits in the middle of the cream band, with the same space above it (from Share invitation) as below it
+   (to where the fountain picture shows). */
+.closing {
+  margin-top: calc(46 * var(--u));
+  padding: 0 24px;
+  background: none;
+}
+.countdown-scene { margin-top: calc(20 * var(--u)); }
+
+/* "A little glimpse of our forever": the portrait pops in when it comes into view (the arch springs up, the
+   photograph settles from a closer view and a band of gold light crosses it) and pops out again as it leaves,
+   so it plays every time the guest comes back to it. Toggled by scroll-motion.js. */
+.motion-enabled .couple-photo-venue-background.pop {
+  opacity: 0;
+  scale: .78;
+  translate: 0 46px;
+  transition: opacity .55s ease, scale .65s cubic-bezier(.55, 0, .8, .3), translate .65s cubic-bezier(.55, 0, .8, .3);
+}
+.motion-enabled .couple-photo-venue-background.pop.pop-in {
+  opacity: 1;
+  scale: 1;
+  translate: 0 0;
+  transition: opacity .7s ease, scale 1.2s cubic-bezier(.3, 1.5, .5, 1), translate 1s cubic-bezier(.2, .85, .25, 1);
+}
+.motion-enabled .pop .main-couple-photo > .fill { scale: 1.3; transition: scale .65s ease-in; }
+.motion-enabled .pop.pop-in .main-couple-photo > .fill { scale: 1; transition: scale 2.4s cubic-bezier(.15, .85, .25, 1) .08s; }
+.main-couple-photo::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  background: linear-gradient(110deg, #fff0 30%, #fff3d433 42%, #ffe9b8aa 50%, #fff3d433 58%, #fff0 70%);
+  translate: -130% 0;
+  pointer-events: none;
+}
+.motion-enabled .pop.pop-in .main-couple-photo::after { animation: portrait-sheen 1.9s cubic-bezier(.35, .1, .25, 1) .75s both; }
+@keyframes portrait-sheen { to { translate: 130% 0; } }
+.countdown-art {
+  mask-image: linear-gradient(to bottom, transparent, #0009 14%, #000 30%);
+  -webkit-mask-image: linear-gradient(to bottom, transparent, #0009 14%, #000 30%);
+}
+.credit-bar {
+  position: absolute;
+  z-index: 3;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  justify-content: center;
+  padding-bottom: env(safe-area-inset-bottom);
+  pointer-events: none;
+}
+.credit {
+  pointer-events: auto;
+  padding: 14px 16px 12px;
+  color: #5a2c12;
+  text-decoration: none;
+  font: 600 10.5px/1 "Minion Pro Semibold", "Minion Pro Medium", Georgia, serif;
+  letter-spacing: .22em;
+  text-indent: .22em;
+  text-transform: uppercase;
+  text-shadow: 0 0 6px #fff6e6, 0 0 12px #fff6e6, 0 1px 2px #fff6e6;
+  opacity: .9;
+  transition: opacity .2s ease;
+}
+.credit:hover, .credit:focus-visible { opacity: 1; text-decoration: underline; text-underline-offset: 3px; }
+
+/* ---------- One round music button ---------- */
+.motion-controls { right: max(14px, env(safe-area-inset-right)); bottom: max(14px, env(safe-area-inset-bottom)); }
+.motion-controls .music-toggle {
+  position: relative;
+  width: 46px;
+  height: 46px;
+  min-width: 0;
+  min-height: 0;
+  padding: 0;
+  border: 1px solid #d6ad73;
+  border-radius: 50%;
+  background: radial-gradient(circle at 50% 35%, #fffaf0, #f7e4c3);
+  color: #6f3716;
+  box-shadow: 0 6px 16px #5a2f1433, inset 0 0 0 3px #fffaf0, inset 0 0 0 4px #ecd2a6;
+}
+.music-toggle svg { position: absolute; top: 50%; left: 50%; margin: -9px 0 0 -9px; transition: opacity .25s ease, transform .25s ease; }
+.music-toggle .icon-muted { opacity: 1; }
+.music-toggle .icon-sound { opacity: 0; transform: scale(.8); }
+.music-toggle.is-playing .icon-sound, .music-toggle.is-playing .icon-muted { opacity: 0; transform: scale(.8); }
+.music-bars {
+  position: absolute; left: 50%; top: 50%; display: flex; align-items: flex-end; gap: 3px;
+  width: 17px; height: 15px; margin: -7.5px 0 0 -8.5px; opacity: 0; transition: opacity .25s ease;
+}
+.music-bars i { flex: 1; height: 100%; border-radius: 2px; background: currentColor; transform-origin: 50% 100%; transform: scaleY(.35); }
+.music-toggle.is-playing .music-bars { opacity: 1; }
+.music-toggle.is-playing .music-bars i { animation: music-bar 1.1s ease-in-out infinite; }
+.music-toggle.is-playing .music-bars i:nth-child(2) { animation-duration: .8s; animation-delay: -.3s; }
+.music-toggle.is-playing .music-bars i:nth-child(3) { animation-duration: 1.3s; animation-delay: -.6s; }
+@keyframes music-bar { 0%, 100% { transform: scaleY(.3); } 50% { transform: scaleY(1); } }
+.music-toggle.is-blocked { animation: music-call 1.6s ease-in-out infinite; }
+@keyframes music-call { 50% { box-shadow: 0 6px 16px #5a2f1433, 0 0 0 7px #e9b9604d, inset 0 0 0 3px #fffaf0, inset 0 0 0 4px #ecd2a6; } }
+.motion-controls .music-toggle:focus-visible { outline: 3px solid #d9a05b; outline-offset: 3px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .tap-hand, .tap-ripple, .tap-ring, .tap-label-text, .tap-cue::before,
+  .music-toggle.is-playing .music-bars i, .music-toggle.is-blocked { animation: none !important; }
+  .tap-hand { opacity: 1; }
+}
+/* Motion reduced: the music bars stand still at different heights (not three dots). */
+@media (prefers-reduced-motion: reduce) {
+  .music-bars i:nth-child(1) { transform: scaleY(.55); }
+  .music-bars i:nth-child(2) { transform: scaleY(1); }
+  .music-bars i:nth-child(3) { transform: scaleY(.72); }
+}
