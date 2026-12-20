@@ -14,7 +14,7 @@ window.INVITATION_CONFIG = {
 
   /* Background song & door-opening audio. */
   music: {
-    song: '/assets/aistudio/Meghaallo-SenSongsMp3.Co_019ce8c1.mp3',
+    song: '/assets/aistudio/Mangal_Rang_From_Ramayana_1__1__6b48c2dd.mp3',
     volume: 0.85,
     fadeIn: 1.4,
     introSound: '/assets/audio/intro.aac'
@@ -117,14 +117,14 @@ window.INVITATION_CONFIG = {
 
   venue: {
     heading: 'Where we gather',
-    name: 'Jetti Vari Kalyana Mandapam',
-    address: 'Beside Old Age Home, Edepalli, Machilipatnam, Krishna Dist.',
-    mapQuery: 'Jetti Vari Kalyana Mandapam, Edepalli, Machilipatnam, Krishna District, Andhra Pradesh',
-    mapZoom: 15,
-    mapEmbedUrl: '',
-    directionsUrl: '',
+    name: 'Reception Location',
+    address: 'Valisetti Ravi Shenkar Colony, Talapallem Beach Road, Bandar Mandal, Krishna Dist., Andhra Pradesh 521002',
+    mapQuery: '16.2483277,81.2327145',
+    mapZoom: 16,
+    mapEmbedUrl: 'https://maps.google.com/maps?q=16.2483277,81.2327145&z=16&hl=en&output=embed',
+    directionsUrl: 'https://maps.app.goo.gl/3wVPTqwWF77iRELp9',
     showMap: true,
-    note: 'Reception on Monday, 4 January 2027 at 12:00 PM at Valisetti Ravi Shenkar Colony, Talapallem Beach Road, Bandar Mandal, Krishna Dist.'
+    note: 'Monday, 4 January 2027 at 12:00 PM'
   },
 
   rsvp: {

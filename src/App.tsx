@@ -623,28 +623,28 @@ export default function App() {
                         <div className="map-panel">
                           <iframe
                             className="venue-map"
-                            title="Map of Jetti Vari Kalyana Mandapam, Machilipatnam"
+                            title="Map of Reception Location"
                             loading="lazy"
                             allowFullScreen
                             referrerPolicy="no-referrer-when-downgrade"
-                            src="https://maps.google.com/maps?q=Jetti%20Vari%20Kalyana%20Mandapam%2C%20Edepalli%2C%20Machilipatnam%2C%20Krishna%20District%2C%20Andhra%20Pradesh&z=15&hl=en&output=embed"
+                            src="https://maps.google.com/maps?q=16.2483277,81.2327145&z=16&hl=en&output=embed"
                           />
                           <p className="map-fallback" hidden>
                             The map could not load right now. Use the directions button or copy the address below.
                           </p>
                         </div>
                         <div className="address-panel">
-                          <div className="venue-title" data-field="venue-name">Jetti Vari Kalyana Mandapam</div>
+                          <div className="venue-title" data-field="venue-name">Reception Location</div>
                           <div className="venue-address" data-field="venue-address">
-                            Beside Old Age Home, Edepalli, Machilipatnam, Krishna Dist.
+                            Valisetti Ravi Shenkar Colony, Talapallem Beach Road, Bandar Mandal, Krishna Dist., Andhra Pradesh 521002
                           </div>
                           <p className="venue-note" data-field="venue-note">
-                            Reception on Monday, 4 January 2027 at 12:00 PM at Valisetti Ravi Shenkar Colony, Talapallem Beach Road, Bandar Mandal, Krishna Dist.
+                            Monday, 4 January 2027 at 12:00 PM
                           </p>
                           <div className="map-actions">
                             <a
                               className="map-google"
-                              href="https://www.google.com/maps/dir/?api=1&destination=Jetti+Vari+Kalyana+Mandapam,+Edepalli,+Machilipatnam,+Krishna+District,+Andhra+Pradesh"
+                              href="https://maps.app.goo.gl/3wVPTqwWF77iRELp9"
                               target="_blank"
                               rel="noopener noreferrer"
                             >
