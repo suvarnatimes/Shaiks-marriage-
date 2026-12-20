@@ -143,12 +143,14 @@ function makeReveals() {
   });
   all('.lotus-icon-event,.top-design-image,.bottom-design-image,.countdown-divider,.story-star').forEach(el =>
     reveal(el, {y: 28, rotate: -6, scale: .78, opacity: .3, duration: 780}));
-  // Save the Date: the card rises with a slight turn, the buttons follow.
-  const scratch = document.querySelector('.scratch-card');
-  if (scratch) {
-    reveal(scratch, {y: 46, rotate: -3, scale: .9, opacity: .2, duration: 950});
-    all('.scratch-reveal,.save-date-actions').forEach((el, i) => reveal(el, {anchor: scratch, y: 20, delay: 260 + i * 120, duration: 780}));
-  }
+  // Save the Date: each card rises with a slight turn, its buttons follow.
+  all('.save-date').forEach(section => {
+    const scratch = section.querySelector('.scratch-card');
+    if (scratch) {
+      reveal(scratch, {y: 46, rotate: -3, scale: .9, opacity: .2, duration: 950});
+      section.querySelectorAll('.scratch-reveal,.save-date-actions').forEach((el, i) => reveal(el, {anchor: scratch, y: 20, delay: 260 + i * 120, duration: 780}));
+    }
+  });
   // Venue and RSVP.
   // The portrait pops in as it comes into view and pops out as it leaves (layout.css .pop / .pop-in), every time.
   const portrait = document.querySelector('.couple-photo-venue-background');

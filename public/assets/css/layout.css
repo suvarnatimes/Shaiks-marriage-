@@ -843,6 +843,7 @@ html:not(.motion-enabled) .tap-hand { opacity: 1; }
   text-align: center;
 }
 .save-date[hidden] { display: none; }
+.save-date + .save-date { margin-top: calc(18 * var(--u)); }
 .save-date-eyebrow {
   margin: 0;
   color: #a4521f;
@@ -862,7 +863,7 @@ html:not(.motion-enabled) .tap-hand { opacity: 1; }
   position: relative;
   isolation: isolate;
   width: min(100%, 330px);
-  aspect-ratio: 33 / 31;
+  aspect-ratio: 33 / 33;
   border-radius: 165px 165px 22px 22px / 118px 118px 22px 22px;
   overflow: hidden;
   background: radial-gradient(ellipse at 50% 30%, #fffdf7, #fdf1dc 62%, #f6e2c0);
@@ -877,7 +878,7 @@ html:not(.motion-enabled) .tap-hand { opacity: 1; }
   align-content: center;
   justify-items: center;
   gap: 1px;
-  padding: 16% 18px 9%;
+  padding: 15% 18px 8%;
   color: #5f250f;
 }
 .scratch-date > [hidden] { display: none; }
@@ -890,7 +891,7 @@ html:not(.motion-enabled) .tap-hand { opacity: 1; }
 .sd-rule i:last-child { transform: scaleX(-1); }
 .sd-rule img { width: 16px; height: 16px; }
 .sd-time { font: 600 16px/1.3 "Minion Pro Semibold", Georgia, serif; color: #6f3716; letter-spacing: .04em; }
-.sd-place { max-width: 24ch; font: 14px/1.35 "Minion Pro Medium", Georgia, serif; color: #7a4526; text-wrap: balance; }
+.sd-place { max-width: 28ch; font: 13px/1.3 "Minion Pro Medium", Georgia, serif; color: #7a4526; text-wrap: balance; }
 .scratch-foil {
   position: absolute;
   inset: 0;

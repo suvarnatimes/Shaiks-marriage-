@@ -9,49 +9,63 @@
  * Google Calendar opens straight away in a new tab; the second button saves an .ics file for Apple / Outlook.
  * Reads window.INVITATION (dates) and window.invitationCalendar (interactions.js). */
 (() => {
-  const section = document.querySelector('.save-date');
-  if (!section) return;
-  const settings = Object.assign({eventId: 'nikah', heading: 'Save the Date', eyebrow: 'Mark your calendar', hint: 'Scratch to reveal'},
-    (window.INVITATION_CONFIG || {}).saveTheDate || {});
+  const sections = [...document.querySelectorAll('.save-date')];
+  if (!sections.length) return;
+  const rawConfig = window.INVITATION_CONFIG || {};
   const data = window.INVITATION || {};
   const calendar = window.invitationCalendar;
   const events = (data.events || []).filter(event => Number.isFinite(event.start));
-  const event = (window.INVITATION_CONFIG || {}).saveTheDate === null ? null
-    : events.find(item => item.id === settings.eventId) || (data.countdownEvent && Number.isFinite(data.countdownEvent.start) ? data.countdownEvent : events[0]);
-  if (!event || !calendar) { section.hidden = true; return; }
+  const listConfig = Array.isArray(rawConfig.saveTheDates) ? rawConfig.saveTheDates : null;
 
-  // ---- The date face ---------------------------------------------------------------------------
-  const zone = data.timeZone || 'Asia/Kolkata';
-  const part = (options) => new Intl.DateTimeFormat('en-GB', {timeZone: zone, ...options}).format(event.start);
-  const set = (name, value) => { const el = section.querySelector('[data-field="' + name + '"]'); if (el) { el.textContent = value || ''; el.hidden = !value; } };
-  set('sd-event', event.title);
-  set('sd-weekday', part({weekday: 'long'}));
-  set('sd-day', part({day: 'numeric'}));
-  set('sd-month', part({month: 'long', year: 'numeric'}));
-  set('sd-time', event.timeText || (data.formatTime ? data.formatTime(event.start) : ''));
-  set('sd-place', calendar.placeOf(event));
-  const title = section.querySelector('.save-date-title'), eyebrow = section.querySelector('.save-date-eyebrow');
-  if (title && settings.heading) title.textContent = settings.heading;
-  if (eyebrow) { eyebrow.textContent = settings.eyebrow || ''; eyebrow.hidden = !settings.eyebrow; }
+  function setupCard(section, index) {
+    const requestedId = section.dataset.eventId || '';
+    const cardConfig = listConfig
+      ? (listConfig.find(item => item && item.eventId === requestedId) || listConfig[index] || {})
+      : (index === 0 ? (rawConfig.saveTheDate || {}) : {});
+    const settings = Object.assign(
+      {eventId: requestedId || 'nikah', heading: 'Save the Date', eyebrow: 'Mark your calendar', hint: 'Scratch to reveal', googleLabel: ''},
+      cardConfig
+    );
+    const event = rawConfig.saveTheDate === null && !listConfig ? null
+      : events.find(item => item.id === settings.eventId)
+        || (index === 0 && data.countdownEvent && Number.isFinite(data.countdownEvent.start) ? data.countdownEvent : null)
+        || (!listConfig && index === 0 ? events[0] : null);
+    if (!event || !calendar) { section.hidden = true; return; }
 
-  // ---- Calendar buttons (always active) ---------------------------------------------------------------
-  const google = section.querySelector('.save-google');
-  const icsButton = section.querySelector('.save-ics');
-  const longDate = calendar.longDate(event.start);
-  google.href = calendar.googleLink(event);
-  google.setAttribute('aria-label', 'Save the ' + event.title + ', ' + longDate + ', in Google Calendar (opens in a new tab)');
-  icsButton.setAttribute('aria-label', 'Save the ' + event.title + ' to Apple or Outlook calendar (downloads an .ics file)');
-  const names = [data.couple && data.couple.first, data.couple && data.couple.second].filter(Boolean).join(' ');
-  icsButton.addEventListener('click', () => calendar.download([event], calendar.slug((names ? names + ' ' : '') + event.title) || 'save-the-date'));
+    // ---- The date face ---------------------------------------------------------------------------
+    const zone = data.timeZone || 'Asia/Kolkata';
+    const part = (options) => new Intl.DateTimeFormat('en-GB', {timeZone: zone, ...options}).format(event.start);
+    const set = (name, value) => { const el = section.querySelector('[data-field="' + name + '"]'); if (el) { el.textContent = value || ''; el.hidden = !value; } };
+    set('sd-event', event.title);
+    set('sd-weekday', part({weekday: 'long'}));
+    set('sd-day', part({day: 'numeric'}));
+    set('sd-month', part({month: 'long', year: 'numeric'}));
+    set('sd-time', event.timeText || (data.formatTime ? data.formatTime(event.start) : ''));
+    set('sd-place', calendar.placeOf(event));
+    const title = section.querySelector('.save-date-title'), eyebrow = section.querySelector('.save-date-eyebrow');
+    if (title && settings.heading) title.textContent = settings.heading;
+    if (eyebrow) { eyebrow.textContent = settings.eyebrow || ''; eyebrow.hidden = !settings.eyebrow; }
 
-  // ---- The foil ---------------------------------------------------------------------------------------
-  const card = section.querySelector('.scratch-card');
-  const canvas = section.querySelector('.scratch-foil');
-  const fallback = section.querySelector('.scratch-reveal');
-  const ctx = canvas.getContext('2d', {willReadFrequently: true});
-  let W = 0, H = 0, dpr = 1, revealed = false, drawing = false, lastX = 0, lastY = 0, touched = false, strokes = 0;
-  let scratchMs = 0, lastMove = 0, lastCheck = 0;
-  const REVEAL_AFTER_MS = 2000, REVEAL_CLEARED = .25;
+    // ---- Calendar buttons (always active) ---------------------------------------------------------------
+    const google = section.querySelector('.save-google');
+    const icsButton = section.querySelector('.save-ics');
+    const longDate = calendar.longDate(event.start);
+    google.href = calendar.googleLink(event);
+    const googleSpan = google.querySelector('span');
+    if (googleSpan && settings.googleLabel) googleSpan.textContent = settings.googleLabel;
+    google.setAttribute('aria-label', 'Save the ' + event.title + ', ' + longDate + ', in Google Calendar (opens in a new tab)');
+    icsButton.setAttribute('aria-label', 'Save the ' + event.title + ' to Apple or Outlook calendar (downloads an .ics file)');
+    const names = [data.couple && data.couple.first, data.couple && data.couple.second].filter(Boolean).join(' ');
+    icsButton.addEventListener('click', () => calendar.download([event], calendar.slug((names ? names + ' ' : '') + event.title) || 'save-the-date'));
+
+    // ---- The foil ---------------------------------------------------------------------------------------
+    const card = section.querySelector('.scratch-card');
+    const canvas = section.querySelector('.scratch-foil');
+    const fallback = section.querySelector('.scratch-reveal');
+    const ctx = canvas.getContext('2d', {willReadFrequently: true});
+    let W = 0, H = 0, dpr = 1, revealed = false, drawing = false, lastX = 0, lastY = 0, touched = false, strokes = 0;
+    let scratchMs = 0, lastMove = 0, lastCheck = 0;
+    const REVEAL_AFTER_MS = 2000, REVEAL_CLEARED = .25;
 
   function star(x, y, r) {                 // an eight-pointed star: two squares, one turned 45°
     ctx.beginPath();
@@ -204,8 +218,11 @@
     drawing = false;
     if (cleared() > REVEAL_CLEARED * .8 || strokes >= 4) reveal();
   };
-  canvas.addEventListener('pointerup', end);
-  canvas.addEventListener('pointercancel', end);
-  canvas.addEventListener('lostpointercapture', end);
-  fallback.addEventListener('click', reveal);
+    canvas.addEventListener('pointerup', end);
+    canvas.addEventListener('pointercancel', end);
+    canvas.addEventListener('lostpointercapture', end);
+    fallback.addEventListener('click', reveal);
+  }
+
+  sections.forEach(setupCard);
 })();

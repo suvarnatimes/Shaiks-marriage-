@@ -27,6 +27,23 @@ window.INVITATION_CONFIG = {
     hint: 'Scratch to reveal'
   },
 
+  saveTheDates: [
+    {
+      eventId: 'nikah',
+      heading: 'Save the Date',
+      eyebrow: 'Mark your calendar',
+      hint: 'Scratch to reveal',
+      googleLabel: 'Save Nikah in Google Calendar'
+    },
+    {
+      eventId: 'reception',
+      heading: 'Reception Date',
+      eyebrow: 'Join us to celebrate',
+      hint: 'Scratch to reveal',
+      googleLabel: 'Save Reception in Google Calendar'
+    }
+  ],
+
   timeZone: 'Asia/Kolkata',
 
   couple: {

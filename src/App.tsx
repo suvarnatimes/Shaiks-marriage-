@@ -573,8 +573,8 @@ export default function App() {
             <div className="main-group-location">
               <div className="sub-group-location">
                 <div className="content-group-location">
-                  {/* Interactive Scratch-to-Reveal Save the Date */}
-                  <section className="save-date" id="save-the-date" aria-labelledby="save-date-title">
+                  {/* Interactive Scratch-to-Reveal Save the Date (Nikah) */}
+                  <section className="save-date" id="save-the-date" data-event-id="nikah" aria-labelledby="save-date-title">
                     <p className="save-date-eyebrow">Mark your calendar</p>
                     <h2 className="save-date-title" id="save-date-title">Save the Date</h2>
                     <div className="scratch">
@@ -604,7 +604,45 @@ export default function App() {
                             <path d="M3.5 10h17M8 3v4M16 3v4" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
                             <path d="M12 12.6v5M9.5 15.1h5" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
                           </svg>
-                          <span>Save the Date in Google Calendar</span>
+                          <span>Save Nikah in Google Calendar</span>
+                        </a>
+                        <button className="save-ics" type="button">Apple or Outlook calendar</button>
+                      </div>
+                    </div>
+                  </section>
+
+                  {/* Interactive Scratch-to-Reveal Reception Date */}
+                  <section className="save-date save-date-reception" id="save-the-reception" data-event-id="reception" aria-labelledby="save-date-reception-title">
+                    <p className="save-date-eyebrow">Join us to celebrate</p>
+                    <h2 className="save-date-title" id="save-date-reception-title">Reception Date</h2>
+                    <div className="scratch">
+                      <div className="scratch-card" id="scratch-card-reception">
+                        <div className="scratch-date" aria-live="polite">
+                          <span className="sd-event" data-field="sd-event">Reception</span>
+                          <span className="sd-weekday" data-field="sd-weekday">Monday</span>
+                          <span className="sd-day" data-field="sd-day">4</span>
+                          <span className="sd-month" data-field="sd-month">January 2027</span>
+                          <span className="sd-rule" aria-hidden="true">
+                            <i />
+                            <img src="/assets/images/Nikah-Star.png" width={130} height={130} alt="" loading="lazy" referrerPolicy="no-referrer" />
+                            <i />
+                          </span>
+                          <span className="sd-time" data-field="sd-time">12:00 PM</span>
+                          <span className="sd-place" data-field="sd-place">Valisetti Ravi Shenkar Colony, Talapallem Beach Road, Bandar Mandal</span>
+                        </div>
+                        <canvas className="scratch-foil" aria-hidden="true" />
+                      </div>
+                      <button className="scratch-reveal" type="button" aria-controls="scratch-card-reception" aria-expanded="false">
+                        Reveal the date
+                      </button>
+                      <div className="save-date-actions">
+                        <a className="save-google" href="https://calendar.google.com/calendar/render" target="_blank" rel="noopener noreferrer">
+                          <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
+                            <rect x="3.5" y="5" width="17" height="15.5" rx="2.5" fill="none" stroke="currentColor" strokeWidth="1.8" />
+                            <path d="M3.5 10h17M8 3v4M16 3v4" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
+                            <path d="M12 12.6v5M9.5 15.1h5" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
+                          </svg>
+                          <span>Save Reception in Google Calendar</span>
                         </a>
                         <button className="save-ics" type="button">Apple or Outlook calendar</button>
                       </div>
