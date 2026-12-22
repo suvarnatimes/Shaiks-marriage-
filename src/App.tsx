@@ -806,10 +806,60 @@ export default function App() {
                         </div>
                         <p className="timer-message" hidden />
                       </div>
-                      <footer className="credit-bar">
+                      <div className="credit-bar">
                         <p className="credit-note">With prayers &amp; blessings · 3–4 January 2027</p>
-                      </footer>
+                      </div>
                     </section>
+
+                    <footer className="creator-slide" id="studio-credit" aria-label="Created by AltarVision">
+                      <div className="creator-card">
+                        <div className="creator-ornament" aria-hidden="true">
+                          <i />
+                          <img decoding="async" loading="lazy" width={130} height={130} src="/assets/images/Nikah-Star.png" alt="" referrerPolicy="no-referrer" />
+                          <i />
+                        </div>
+                        <p className="creator-eyebrow">Digital Invitation Crafted By</p>
+                        <h3 className="creator-brand">AltarVision</h3>
+                        <p className="creator-tagline">
+                          Creating timeless digital invitations for weddings, nikahs &amp; celebrations.
+                        </p>
+                        <div className="creator-divider" aria-hidden="true" />
+                        <p className="creator-cta-label">For similar creations, reach us on</p>
+                        <div className="creator-actions">
+                          <a
+                            className="creator-btn creator-btn-call"
+                            href="tel:+916302596477"
+                            aria-label="Call AltarVision on 6302596477"
+                          >
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                              <path
+                                d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92Z"
+                                stroke="currentColor"
+                                strokeWidth="1.9"
+                                strokeLinecap="round"
+                                strokeLinejoin="round"
+                              />
+                            </svg>
+                            <span>63025 96477</span>
+                          </a>
+                          <a
+                            className="creator-btn creator-btn-whatsapp"
+                            href="https://wa.me/916302596477?text=Hi%20AltarVision%2C%20I%20saw%20the%20Manzoor%20%26%20Abida%20invitation%20and%20would%20like%20to%20create%20a%20similar%20digital%20invitation."
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            aria-label="Message AltarVision on WhatsApp at 6302596477"
+                          >
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                              <path
+                                d="M17.6 6.32A7.85 7.85 0 0012.05 4a7.94 7.94 0 00-6.9 11.9L4 20l4.2-1.1a7.9 7.9 0 003.85 1h.01a7.94 7.94 0 005.54-13.58zM12.05 18.4a6.6 6.6 0 01-3.36-.92l-.24-.14-2.5.65.67-2.43-.16-.25a6.6 6.6 0 1112.24-3.5 6.55 6.55 0 01-6.65 6.6zm3.6-4.93c-.2-.1-1.17-.58-1.35-.64-.18-.07-.32-.1-.45.1-.13.2-.5.64-.62.77-.11.13-.23.14-.43.05-.2-.1-.83-.31-1.58-.98a5.9 5.9 0 01-1.1-1.36c-.11-.2-.01-.3.09-.4.09-.09.2-.23.3-.35.1-.11.13-.2.2-.33.07-.13.03-.25-.02-.35-.05-.1-.45-1.08-.61-1.48-.16-.39-.33-.33-.45-.34h-.38c-.13 0-.35.05-.53.25-.18.2-.7.68-.7 1.66 0 .98.71 1.93.81 2.06.1.13 1.4 2.14 3.4 3 .47.2.84.33 1.13.42.47.15.9.13 1.24.08.38-.06 1.17-.48 1.33-.94.17-.46.17-.86.12-.94-.05-.09-.18-.14-.38-.24z"
+                                fill="currentColor"
+                              />
+                            </svg>
+                            <span>WhatsApp</span>
+                          </a>
+                        </div>
+                      </div>
+                    </footer>
                   </div>
                 </div>
               </div>

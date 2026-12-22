@@ -172,6 +172,7 @@ function makeReveals() {
   const timer = document.querySelector('.countdown-timer');
   all('.countdown-timer > [data-unit]').forEach((el, i) => reveal(el, {anchor: timer, y: 30, scale: .86, delay: 120 + i * 95, duration: 900}));
   all('.credit').forEach(el => reveal(el, {anchor: timer || el, y: 10, delay: 900, duration: 1200}));
+  all('.creator-card').forEach(el => reveal(el, {y: 26, scale: .96, opacity: .18, duration: 900}));
 }
 const story=document.querySelector('.story-copy');
 const words=[...story.children];
